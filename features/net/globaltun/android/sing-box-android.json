@@ -15,7 +15,7 @@
       "mtu": 1400,
       "auto_route": true,
       "stack": "gvisor",
-      "exclude_package": [ "com.termux" ]
+      "exclude_package": [ "com.termux", "dev.foldpen" ]
     }
   ],
   "outbounds": [
