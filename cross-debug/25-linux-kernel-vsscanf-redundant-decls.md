@@ -57,3 +57,5 @@ sed -i 's/override CFLAGS += -Werror -Wall/& -Wno-redundant-decls -Wno-packed -W
 ```
 
 **Status: FIXED**
+
+**Update 2026-11-29:** no longer reproducible. objtool and resolve_btfids (libbpf) from linux 7.3.5 build cleanly without any HOSTCFLAGS/EXTRA_WARNINGS workaround under gcc 16.2.0 + glibc 2.44 (real derivation, kernel HOSTCC). Not a kernel bug and nothing to upstream; the fork drops the workaround at the next rebase.
