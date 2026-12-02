@@ -280,6 +280,40 @@ let
     buildArgs = "";
   });
 
+  /*
+    `sudo nixos-rebuild` without root writing into the checkout. The flake is
+    the user's (cfg.flakePath, owned by them), and its path: sub-flakes
+    (features/<group>/<name>/flake.nix) change hash whenever one is edited, so the next
+    evaluation rewrites flake.lock -- as root under sudo, which replaces it
+    with a root-owned file and breaks the user's own `nix flake lock`, edits
+    and commits there until it is chowned back. So under sudo, for a flake
+    owned by $SUDO_USER: lock it AS THAT USER first (a no-op when nothing
+    changed), then let root evaluate without writing the lock file. Run
+    without sudo, or on a flake root owns, it is the plain command.
+
+    The remote-eval path takes exactly one argument (anything more falls
+    back to local evaluation), so `--no-write-lock-file` is only passed to
+    the upstream nixos-rebuild; there the fresh lock is what keeps root from
+    writing.
+  */
+  innerRebuild =
+    if cfg.evalWorker != null then "${defaultRebuild}/bin/nixos-rebuild"
+    else lib.getExe' config.system.build.nixos-rebuild "nixos-rebuild";
+  sudoSafeRebuild = lib.hiPrio (pkgs.writeShellScriptBin "nixos-rebuild" ''
+    flake=${lib.escapeShellArg cfg.flakePath}
+    if [ "$(${pkgs.coreutils}/bin/id -u)" -eq 0 ] && [ -n "''${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ] \
+       && [ -e "$flake/flake.nix" ] && [ "$(${pkgs.coreutils}/bin/stat -c %U "$flake")" = "$SUDO_USER" ]; then
+      home=$(${pkgs.getent}/bin/getent passwd "$SUDO_USER" | ${pkgs.coreutils}/bin/cut -d: -f6)
+      ${pkgs.util-linux}/bin/runuser -u "$SUDO_USER" -- \
+        ${pkgs.coreutils}/bin/env HOME="$home" ${config.nix.package}/bin/nix flake lock "$flake" \
+        || { echo "nixos-rebuild: locking $flake as $SUDO_USER failed; not evaluating as root" >&2; exit 1; }
+      ${if cfg.evalWorker != null
+        then ''exec ${innerRebuild} "$@"''
+        else ''exec ${innerRebuild} "$@" --no-write-lock-file''}
+    fi
+    exec ${innerRebuild} "$@"
+  '');
+
   # Only the evalWorker peer evaluates remotely (and keeps the local-eval path as its
   # fallback, also runnable by name); every other peer's wrapper evaluates here.
   rebuildFor = name: p: if name == cfg.evalWorker then remoteEvalFor name p else localEvalFor name p;
@@ -326,7 +360,9 @@ in
       [ localRebuild localShell ]
       ++ lib.mapAttrsToList (name: p: renamedTo "nixos-rebuild-${name}" (rebuildFor name p)) cfg.peers
       ++ lib.optional (cfg.evalWorker != null) (localEvalFor cfg.evalWorker cfg.peers.${cfg.evalWorker})
-      ++ lib.optional (cfg.evalWorker != null) defaultRebuild
+      # nixos-rebuild itself: the sudo-safe front, which hands off to the
+      # remote-eval defaultRebuild when there is an evalWorker.
+      ++ [ sudoSafeRebuild ]
       ++ lib.mapAttrsToList shellFor cfg.peers;
   };
 }
