@@ -927,24 +927,30 @@ in
       type = lib.types.bool;
       default = false;
       description = ''
-        For a machine that does not move: while the tunnel is up, hold its
-        Wi-Fi on the access point it was on at `up`, instead of letting it
-        roam between APs of the same network. `down` releases it.
+        While the tunnel is up, hold the Wi-Fi on the access point it was on at
+        `up`, instead of letting it roam between APs of the same network.
+        `down` releases it.
 
         Why: every roam is a gap, and on a campus network with several APs at
         similar strength the station roams constantly (galaxybook measured 7-11
-        roams per 10 min on 2026-11-17). A stationary host gains nothing from
-        roaming and loses every gap.
+        roams per 10 min on 2026-11-17). Worse, some roams fail outright: on
+        2026-12-05 galaxybook roamed between two 5 GHz APs every 1-5 min, and
+        after some of those (fast, cached-key) roams no traffic flowed until
+        NetworkManager gave up 45 s later and tore the link down -- the ssh
+        carrier with it. A machine that is not moving gains nothing from
+        roaming and pays for every one.
 
         How: NetworkManager's BSSID for the active connection, set with
         `nmcli connection modify --temporary` -- in memory only, so a reboot or
         NetworkManager restart can never leave it pinned. NetworkManager cannot
         apply a BSSID live, so `up` reconnects once, BEFORE the tunnel starts;
         if that reconnect fails the pin is dropped and the link restored.
-        carrier-watch also drops it if the pinned AP is gone for 90 s, so a
-        rebooted or replaced AP cannot strand a headless box.
+        carrier-watch drops it (and rejoins the best AP) when the pinned AP is
+        gone for 90 s -- a rebooted or replaced AP cannot strand a headless
+        box -- or heard below -75 dBm for 30 s (GT_PIN_AP_WEAK), which is a
+        laptop being carried away, so a pin never holds on to a far AP.
 
-        Requires NetworkManager. Laptops: leave it off.
+        Requires NetworkManager.
       '';
     };
 

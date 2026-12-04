@@ -365,17 +365,25 @@ repin(){   # repin TARGET DEV VIA -> 0 restored or still present, 1 device not b
 # gateway, and its traffic never touched ssh -- so losing the master is NOT a
 # reason to restart it: that would cut the transport that was still carrying
 # everything. Restart only what is actually gone.
-quic_server_alive(){ rsh1 "test -f $QUIC_RDIR/pid && kill -0 \$(cat $QUIC_RDIR/pid)" >/dev/null 2>&1; }
+# Prints "up" or "down" -- or nothing when the gateway could not be asked. A
+# failed ssh round trip is NOT a dead server: over a dying Wi-Fi link the check
+# itself failed, was read as "gone", and the restart that followed failed too
+# ("gateway arch 'unknown'"), twice in four minutes on galaxybook, 2026-12-05.
+quic_server_state(){
+  rsh1 "if test -f $QUIC_RDIR/pid && kill -0 \$(cat $QUIC_RDIR/pid) 2>/dev/null; then echo up; else echo down; fi" 2>/dev/null
+}
+quic_server_alive(){ [ "$(quic_server_state)" = up ]; }
 quic_watch(){
   [ -s "$QUIC_DIR/client.json" ] && have_ctl || return 0
-  quic_server_alive && return 0
+  # Only a definite "down" restarts it; "could not ask" waits for the next round.
+  [ "$(quic_server_state)" = down ] || return 0
   cw_log "quic server gone on the gateway; restarting it (ssh carried traffic meanwhile)"
   if ( start_remote_quic ) >>"$CW_LOG" 2>&1; then cw_log "quic server back"
   else cw_log "quic server restart failed; ssh keeps carrying traffic"; fi
 }
 
 carrier_watch(){
-  local target dev via fails=0 wait ticks=0 apgone=0 pdev pbssid
+  local target dev via fails=0 wait ticks=0 apgone=0 apweak=0 sig pdev pbssid
   cw_log "watching the carrier ($CARRIER) and ${GT_KEEP_DIRECT:-no} keep-direct prefixes"
   while :; do
     wait=${GT_WATCH_INTERVAL:-5}
@@ -410,7 +418,21 @@ carrier_watch(){
     # minutes to reach "90 s" (seen on victus-15, 2026-11-18).
     if [ -f "$AP_PIN" ]; then
       IFS=$'\t' read -r _ pdev pbssid < "$AP_PIN"
-      if [ -n "$(ap_current "$pdev")" ]; then apgone=0
+      if [ -n "$(ap_current "$pdev")" ]; then
+        apgone=0
+        # Moved away (a laptop carried off): the pinned AP is still heard, only
+        # weakly, so "gone" never fires and the pin would cling to it. Below
+        # the threshold for 30 s -> release and rejoin the best AP.
+        sig=$(iw dev "$pdev" link 2>/dev/null | awk '/signal:/{print $2; exit}')
+        if [ -n "$sig" ] && [ "$sig" -lt "${GT_PIN_AP_WEAK:--75}" ]; then
+          [ "$apweak" = 0 ] && apweak=$(date +%s)
+          if [ $(( $(date +%s) - apweak )) -ge 30 ]; then
+            cw_log "pinned AP $pbssid weak (${sig} dBm) for 30s -- moved away? releasing the pin"
+            ap_release reconnect >>"$CW_LOG" 2>&1; apweak=0
+          fi
+        else
+          apweak=0
+        fi
       else
         [ "$apgone" = 0 ] && apgone=$(date +%s)
         if [ $(( $(date +%s) - apgone )) -ge 90 ]; then

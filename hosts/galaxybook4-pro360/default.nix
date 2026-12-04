@@ -209,6 +209,11 @@
         enable = true;
         port = 41080;
       };
+      # Hold one AP while the tunnel is up: this laptop ping-ponged between two
+      # 5 GHz APs every 1-5 min, and some of those roams left the link dead for
+      # 45 s, killing the carrier (2026-12-05). Released on down, and when the
+      # signal says the laptop was carried away.
+      pinAccessPoint = true;
 
       /*
         `sudo globaltun share` hosts an AP on this machine's own card and routes
