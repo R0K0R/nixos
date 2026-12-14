@@ -325,6 +325,24 @@ switch_variant() {
   fi
   out=$(printf '%s\n' "$out" | tail -n1)
   [ -x "$out/activate" ] || { note "no activate script in $out"; return 1; }
+  # --local and no builder: the activation's installPackages runs
+  # `nix-env -i <home-path>` as the user, and the user-environment it builds
+  # is a builtin derivation, which only ever runs locally -- refused under
+  # the daemon's max-jobs = 0 ("required (system, features): (builtin, [])",
+  # 2026-12-15, yulee down). Its path depends on the current profile, so try
+  # the install once: with a builder it just succeeds (the activation then
+  # repeats it as a no-op); without, it fails with the profile untouched and
+  # names the derivation, which root builds here like the generation above.
+  if [ "$build" = local ] && [ "$route" = sudo ] && [ ! -e "$HOME/.nix-profile/manifest.json" ] \
+     && [ -e "$out/home-path" ]; then
+    envdrv=$(nix-env -i "$(readlink -f "$out/home-path")" ${HM_LOCAL_SUBST:+--option substituters "$HM_LOCAL_SUBST"} 2>&1 >/dev/null \
+      | grep -o '/nix/store/[a-z0-9]*-user-environment\.drv' | head -n1)
+    if [ -n "$envdrv" ]; then
+      note "building the profile's $(basename "$envdrv") locally as root"
+      sudo -- "$HM_NIX" build --no-link "$envdrv^*" "${buildopts[@]}" 2>&"$buildfd" \
+        || { note "building the profile environment failed"; return 1; }
+    fi
+  fi
   # As home-manager's own switch: link the profile, then activate. A
   # generation without gen-version is a legacy one whose activation links the
   # profile itself.
