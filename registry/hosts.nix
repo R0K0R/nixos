@@ -81,8 +81,9 @@
       # substitutes from both over ssh-ng.
       builder = false;
       builderClient = true;
-      # max-jobs = 0: the no-local-builds rule, a host policy for everyone.
-      localBuilds = false;
+      # Builds locally too (remote-builder client: max-jobs = localJobs) since
+      # 2026-12-17, so it is not stuck when every peer is down.
+      localBuilds = true;
       ccache = true;
       ca-derivations = true;
       guest-overlay = false;

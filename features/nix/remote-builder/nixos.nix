@@ -22,6 +22,8 @@
 
 let
   cfg = config.my.remote-builder.client;
+  # registry/hosts.nix features.<host>.localBuilds (absent: no local builds, the old rule)
+  localFact = (config.my.registry.loaded.hosts.features.${config.networking.hostName} or { }).localBuilds or false;
 
   # Parked peers vanish from /etc/nix/machines entirely.
   activePeers = lib.filterAttrs (_: p: p.enable) cfg.peers;
@@ -380,8 +382,18 @@ in
       # default of @/etc/nix/machines. Point at the file buildMachines generates.
       builders = "@/etc/nix/machines";
       builders-use-substitutes = true;
-      # Never build locally — delegate everything to the peers.
-      max-jobs = 0;
+      /*
+        Local builds follow the host's registry fact (registry/hosts.nix
+        features.<host>.localBuilds), the one switch lib/registry-users.nix
+        already holds max-jobs to: false keeps the old rule, nothing builds on
+        this CPU and everything goes to the peers; true builds here with the
+        -local wrappers' size (localJobs x localCores) alongside them, so a
+        host is not stuck when every peer is down (gb4, 2026-12-17: yulee
+        down, victus parked, and even a home's builtin user-environment had
+        nowhere to run).
+      */
+      max-jobs = if localFact then cfg.localJobs else 0;
+      cores = lib.mkIf localFact cfg.localCores;
       # Use peer /nix/store as a binary cache — arch-specific builds that miss
       # cache.nixos.org are served from the peer directly.
       #
