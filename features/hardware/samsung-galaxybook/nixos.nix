@@ -5,6 +5,7 @@
     Samsung Galaxy Book4 Pro 360 hardware enablement, in one place:
 
       fixes.nix     speakers (max98390-hda) + internal mic
+      maxim-dsm.nix Samsung's speaker DSM on the audio DSP (off by default)
       webcam.nix    IPU6 + libcamera
       hardware.nix  kernel params, i915 selection, ACPI table overrides
       acpi/         the compiled ACPI overrides those tables reference
@@ -20,6 +21,7 @@
   imports = [
     ./fixes.nix
     ./speaker-calibration.nix
+    ./maxim-dsm.nix
     ./webcam.nix
     ./hardware.nix
   ];
