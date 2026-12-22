@@ -28,7 +28,7 @@ into sysfs by hand: ACPI only enumerates the amp at 0x38, and the other three
 (0x39, 0x3c, 0x3d) have to be created manually. serial-multi-instantiate does
 this properly once it knows the MAX98390 ACPI ID.
 
-LOCAL CHANGES ON TOP OF THE PR. Two, both in max98390_hda.c:
+LOCAL CHANGES ON TOP OF THE PR. Three, all in max98390_hda.c:
 
   a. Rdc calibration. DSM models voice-coil temperature by comparing the
      coil's live DC resistance, which the amp measures through IV-sense,
@@ -51,6 +51,12 @@ LOCAL CHANGES ON TOP OF THE PR. Two, both in max98390_hda.c:
   b. Dropped three unused locals in max98390_hda_init() (global_en, amp_en,
      pcm_rx). They are -Werror=unused-variable errors; the PR as published
      does not build against this config without removing them.
+
+  c. DSM_VOL_CTRL (0x23BA) = 0x98 on all four amps, the value Samsung's
+     Windows writes (Maxim's MaximAudioService64.exe, which drives the amps
+     through ADIAmpDriver's register IOCTL). The PR's 0x8d for the tweeters
+     and 0xA0 for the woofers came with the Chromebook blob; on Windows the
+     woofers run lower and the tweeters higher than that.
 
 REBASED ONTO 7.1.9, one hunk. The enum in alc269.c gained
 ALC298_FIXUP_LG_GRAM_STYLE_14 between ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS and
@@ -886,12 +892,12 @@ index 0000000..a72401d
 +	// Woofer firmware is full-range
 +	max98390_load_dsm_firmware(priv, is_tweeter);
 +
-+	// Set DSM_VOL_CTRL - Tweeter more quiet than woofer
-+	if (is_tweeter) {
-+		regmap_write(priv->regmap, 0x23BA, 0x8d); // DSM_VOL_CTRL Tweeter
-+	} if(!is_tweeter) {
-+		regmap_write(priv->regmap, 0x23BA, 0xA0); // DSM_VOL_CTRL Woofer
-+	}
++	// DSM_VOL_CTRL as Samsung's Windows sets it: 0x98 on all four amps
++	// (MaximAudioService64.exe; the PR had 0x8d tweeter / 0xA0 woofer,
++	// from a Chromebook). The tweeter/woofer difference stays in the
++	// blob that is_tweeter selected above.
++	regmap_write(priv->regmap, 0x23BA, 0x98); // DSM_VOL_CTRL
++
 +
 +	// SET DSP_GLOBAL_EN TO 1 (WRITE 0x01 TO 0x23E1)
 +	regmap_write(priv->regmap, 0x23E1, 0x01);

@@ -7,8 +7,8 @@ diff -ruN a/tools/topology/topology2/cavs-mixin-mixout-hda.conf b/tools/topology
  
 +
 +# Samsung's speaker DSM, between the post-mixer DRC and the HDA analog DAI,
-+# where Windows runs it (SSTPPCfg ...\SPK\EFX). Runs on its defaults: the
-+# SPK\EFX parameters are not sent yet.
++# where Windows runs it. Samsung's SSTPPCfg ...\SPK\EFX parameters arrive as
++# one bytes control each, from maxim-dsm-params.conf (included at the end).
 +Object.Widget.maxim-dsm.1 {
 +	index 2
 +	# No scheduler_domain: the kernel then takes DP from the module's manifest
@@ -59,7 +59,7 @@ diff -ruN a/tools/topology/topology2/cavs-mixin-mixout-hda.conf b/tools/topology
  Object.Pipeline {
  	mixout-gain-efx-dai-copier-playback [
  		{
-@@ -50,8 +100,8 @@
+@@ -50,8 +101,8 @@
  				Object.Base.input_audio_format [
  					{
  						in_rate			$HDA_ANALOG_PLAYBACK_RATE
@@ -70,7 +70,7 @@ diff -ruN a/tools/topology/topology2/cavs-mixin-mixout-hda.conf b/tools/topology
  					}
  				]
  				Object.Base.output_audio_format [
-@@ -387,7 +437,15 @@
+@@ -387,7 +438,15 @@
  Object.Base.route [
  	{
  		sink 'dai-copier.HDA.$HDA_ANALOG_DAI_NAME.playback'
@@ -86,6 +86,14 @@ diff -ruN a/tools/topology/topology2/cavs-mixin-mixout-hda.conf b/tools/topology
  	}
  	{
  		source 'mixin.1.1'
+@@ -429,3 +488,7 @@
+                 ]
+         }
+ }
++
++# Samsung's SPK\EFX parameters for maxim-dsm.2.1, generated at build time
++# by maxim-dsm-params.py from MaximExtension.inf (not in this patch).
++<maxim-dsm-params.conf>
 diff -ruN a/tools/topology/topology2/include/components/maxim-dsm.conf b/tools/topology/topology2/include/components/maxim-dsm.conf
 --- a/tools/topology/topology2/include/components/maxim-dsm.conf
 +++ b/tools/topology/topology2/include/components/maxim-dsm.conf
