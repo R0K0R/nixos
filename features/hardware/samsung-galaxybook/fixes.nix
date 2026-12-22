@@ -151,6 +151,34 @@ lib.mkIf config.my.samsung-galaxybook.enable (
         "snd-hda-scodec-max98390"
         "snd-hda-scodec-max98390-i2c"
       ];
+
+      /*
+        Re-probe the amps after every resume. The patch's driver has runtime-PM
+        callbacks only (and runtime PM is not even enabled on the devices), no
+        system-sleep ones: across s2idle the amps lose their registers --
+        tuning blob, DSM, gain, TDM slot -- and nothing writes them back. The
+        playback hook still sets GLOBAL_EN, so they switch on and stay silent
+        (dsm_rdc ENODATA; 2026-12-10 and again after the 2026-12-20 resumes).
+        Unbinding and rebinding runs max98390_hda_init again, the full setup,
+        which is what fixed it by hand both times. Stopgap until the patch
+        gets SYSTEM_SLEEP_PM_OPS (a kernel rebuild; then drop this).
+      */
+      powerManagement.resumeCommands = ''
+        # `if`, not `[ ] && echo`: the script runs under set -e, and a loop
+        # ending on a false test would abort it before the bind.
+        d=/sys/bus/i2c/drivers/max98390-hda
+        if [ -d "$d" ]; then
+          for i in 0 1 2 3; do
+            a=i2c-MAX98390:00-max98390-hda.$i
+            if [ -e "$d/$a" ]; then echo -n "$a" > "$d/unbind" || true; fi
+          done
+          sleep 1
+          for i in 0 1 2 3; do
+            a=i2c-MAX98390:00-max98390-hda.$i
+            if [ -e "/sys/bus/i2c/devices/$a" ]; then echo -n "$a" > "$d/bind" || true; fi
+          done
+        fi
+      '';
     })
 
     /*
