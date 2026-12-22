@@ -19,6 +19,7 @@
   */
   imports = [
     ./fixes.nix
+    ./speaker-calibration.nix
     ./webcam.nix
     ./hardware.nix
   ];
