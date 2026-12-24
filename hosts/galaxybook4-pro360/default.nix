@@ -360,10 +360,9 @@
       sshKeySecret = ../../age/remote-builder-ssh-key.age;
       enable = true;
       wrappers.enable = true;
-      # Evaluated on victus-15 while it was in the pool (~19 s there vs ~39-72 s
-      # here). Back to this machine while victus-15 is parked (2026-12-02); set
-      # it to "victus-15" again when the peer below is re-enabled.
-      evalWorker = null;
+      # Evaluated on victus-15: ~19 s there vs ~39-72 s here. null = evaluate
+      # on this machine; set that whenever the peer below is parked.
+      evalWorker = "victus-15";
       # HTTP binary caches (harmonia), not ssh-ng. Nix queries realisations from
       # SUBSTITUTERS to resolve a content-addressed output; ssh:// (LegacySSHStore)
       # has no queryRealisation and aborts (2026-09-07), and ssh-ng answers one
@@ -373,10 +372,9 @@
       # victus-15: my.binary-cache. yulee is unmanaged: harmonia by hand, as in
       # features/nix/binary-cache/yulee.md. Both sign with the keys below.
       # victus-15 first: it builds and holds the worlds; yulee is shared and often loaded.
-      # victus-15 is out while parked (2026-12-02): an unreachable substituter
-      # costs a connect timeout per lookup. Put "http://victus-15:5000" back
-      # first in the list when it returns.
-      substituters = [ "http://yulee:5000" ];
+      # Take a host out of this list while it is parked: an unreachable
+      # substituter costs a connect timeout per lookup.
+      substituters = [ "http://victus-15:5000" "http://yulee:5000" ];
       trustedPublicKeys = [
         "yulee-1:KgdwkCN5m+hewJTk+A05PjwI3BbnZAE9NW2n634N7vM="
         "victus-15-1:W5OP8VVbu7Q7z2o5grHJ5Zp+ynm536+QVv+b8fBQJlQ="
@@ -410,9 +408,10 @@
         # against yulee's Zen 5) so the scheduler prefers yulee for big jobs.
         # The gccarch reasoning above applies here verbatim.
        victus-15 = {
-          # PARKED 2026-12-02: unavailable for a while. Parking drops it from
-          # /etc/nix/machines but keeps the definition and its wrapper.
-          enable = false;
+          # Parked 2026-12-02 to 2026-12-24. To park it again: enable = false
+          # here (drops it from /etc/nix/machines, keeps the definition and its
+          # wrapper), evalWorker = null, and out of substituters above.
+          enable = true;
           daemonUser = "nix-ssh";
           maxJobs = 5;
           speedFactor = 4;
