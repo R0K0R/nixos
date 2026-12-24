@@ -129,25 +129,20 @@
       qtPatches.enable = true;
       refreshTool.enable = true;
     };
-    # Step 1 (the daemon flag) and step 2 (the tuned host set content-
-    # addressed). Set explicitly: tuning no longer implies it.
+    # Input-addressed builds (r0k0r, 2026-12-25). The tuned set was content-
+    # addressed from September to December 2026 (packages = "tuned",
+    # stripRefChecks). A build that is not bit-reproducible breaks the promise
+    # a build trace makes, and Nix builds every input of a CA derivation before
+    # looking whether its result exists, so a garbage-collected compiler was
+    # recompiled for unchanged packages.
+    # The daemon flag stays while the other host still sends or holds CA
+    # derivations; drop it once every host is input-addressed.
     ca-derivations.enable = true;
-    # Needs ca-derivations ALREADY live on the daemon that evaluates and on
-    # every builder -- forcing drvPath writes the derivation through the
-    # daemon, which is what rejects it, so no client flag helps. yulee has it
-    # in nix.conf; galaxybook and victus-15 need the transient drop-in in
-    # features/nix/ca-derivations' header before their first switch with this on.
-    # ON together: packages = "tuned" needs stripRefChecks, because a derivation
-    # anywhere downstream of a CA one gets a deferred output path and any
-    # reference check naming it then holds a placeholder nix rejects. 36 of
-    # 919 candidates carry such a check; clearing them is the price.
-    ca-derivations.packages = "tuned";
-    ca-derivations.stripRefChecks = true;
+    ca-derivations.packages = "none";
     ccache.enable = true;
-    # Cross-derivation reuse: patched ccache + per-package random seed. Pairs
-    # with ca-derivations.packages rather than competing with it -- CA cuts off when a
-    # dependency rebuilds to identical BYTES, this one when it rebuilds to
-    # different bytes but identical HEADERS.
+    # Cross-derivation reuse: patched ccache + per-package random seed. Matters
+    # more with input-addressed builds: a rebuilt dependency gives every dependent
+    # a new hash, and this lets them reuse objects whose HEADERS did not change.
     ccache.crossDerivation.enable = true;
     # sccache for the tuned set's Rust packages, shared across packages through
     # a fixed vendor path (features/nix/ccache/sccache.nix).
