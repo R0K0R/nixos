@@ -219,7 +219,10 @@
         # before the public caches: it holds the tuned outputs those lack.
         # By address: "yulee" does not resolve on this host (no MagicDNS in
         # its resolver; ssh reaches it through its own alias), 2026-11-18.
-        "http://100.64.0.1:5000?priority=11"
+        # Out while yulee is down (since mid-December 2026): an unreachable
+        # substituter cost every build here 75 s of connect timeouts. Put it
+        # back when yulee returns.
+        # "http://100.64.0.1:5000?priority=11"
       ];
       trustedPublicKeys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
