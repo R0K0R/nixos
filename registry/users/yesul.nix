@@ -1,9 +1,8 @@
 {
   uid = 1004;
-  # sudo on victus-15 (r0k0r, 2026-12-25). No home repo of their own: the
-  # login gets the system's defaults.
+  # sudo on victus-15 (r0k0r, 2026-12-25). A small home the system activates:
+  # hosts/victus-15/yesul-home.nix.
   type = "admin";
-  overrides.session = "system-default";
   overrides.grants = [ "sudo" "network" ];
   # Set on victus-15 with ~r0k0r/yesul-password.sh, then rebuild there (users
   # are declared: passwd does not last). Without the file the account exists

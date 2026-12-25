@@ -7,6 +7,7 @@
     ./fan-and-power.nix
     ./filesystems.nix
     ./llm-completion.nix
+    ./yesul-home.nix
   ];
 
   networking.hostName = "victus-15";
