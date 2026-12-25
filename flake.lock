@@ -776,8 +776,8 @@
     "tuning-cache-victus-15": {
       "flake": false,
       "locked": {
-        "lastModified": 1795761421,
-        "narHash": "sha256-ki3kiDVkYU/dKzyP2nXMb0C0/B93A0A9Y+LXgWburLs=",
+        "lastModified": 1798190852,
+        "narHash": "sha256-CTJlWAjeOm/95xcXY639oOrOLTstw7MJrW9469+Mr7I=",
         "path": "/var/lib/tuning-cache/victus-15",
         "type": "path"
       },
