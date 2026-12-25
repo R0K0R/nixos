@@ -134,6 +134,7 @@ in
   */
   "age/hashed-password-r0k0r.age".publicKeys = allHosts;
   "age/hashed-password-benjamin.age".publicKeys = [ victus15 galaxybook ];
+  "age/hashed-password-yesul.age".publicKeys = [ victus15 ];
 
   # Gnus/auth-source credentials (netrc format: imap.gmail.com and
   # smtp.gmail.com lines for both accounts). Consumed by Emacs running as

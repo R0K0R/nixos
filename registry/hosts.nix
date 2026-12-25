@@ -52,10 +52,10 @@
     };
 
     victus-15 = {
-      # Both humans. benjamin gets an account, but his home is activated by his
+      # The humans. benjamin gets an account, but his home is activated by his
       # own repo (homeActivation = "standalone") and none of the features
       # scoped to the primary reach him unless he is named explicitly.
-      users = [ "r0k0r" "benjamin" ];
+      users = [ "r0k0r" "benjamin" "yesul" ];
       primary = "r0k0r";
       # Headless builder: no media, no serial devices.
       narrow.r0k0r.grants = [ "sudo" "network" ];
