@@ -449,6 +449,7 @@
     # Samsung's speaker DSM on the audio DSP; needs dsm_mtl_lib.bin in the
     # store (features/hardware/samsung-galaxybook/maxim-dsm.nix).
     samsung-galaxybook.maximDsm.enable = true;
+    samsung-galaxybook.webcam = "intel";
 
     power.enable = true;
     flatpak.enable = true;

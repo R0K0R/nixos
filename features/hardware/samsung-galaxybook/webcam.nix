@@ -279,6 +279,14 @@ let
   wireplumberNoLibcameraLua = ''
     libcamera_monitor.enabled = false
   '';
+  /*
+    Which path develops the picture (my.samsung-galaxybook.webcam). "intel" is
+    webcam-intel.nix; it shares this file's kernel side (26 MHz sensor driver,
+    rotation, IVSC, loopback, hidden raw nodes). The libcamera overlay stays in
+    both: it is under pipewire, and dropping it would rebuild the desktop. So
+    does the disabled libcamera monitor, or PipeWire would take the sensor.
+  */
+  relayed = config.my.samsung-galaxybook.webcam == "libcamera";
   wireplumberUsesConf = lib.versionAtLeast (pkgs.wireplumber.version or "0.5") "0.5";
 in
 lib.mkIf config.my.samsung-galaxybook.enable {
@@ -338,13 +346,12 @@ lib.mkIf config.my.samsung-galaxybook.enable {
     kernelPackages.v4l2loopback
   ];
 
-  environment.systemPackages = [
-    cameraRelay
+  environment.systemPackages = lib.optional relayed cameraRelay ++ [
     pkgs.libcamera
     pkgs.v4l-utils
   ];
 
-  environment.sessionVariables = libcameraEnv;
+  environment.sessionVariables = lib.mkIf relayed libcameraEnv;
 
   # Keyed off the primary account rather than a literal: `users.users.<n>.X`
   # DECLARES the user, so a literal name here creates a stray half-defined
@@ -369,6 +376,8 @@ lib.mkIf config.my.samsung-galaxybook.enable {
       softdep ov02c10 pre: mei-vsc mei-vsc-hw ivsc-ace ivsc-csi
     '';
 
+  }
+  // lib.optionalAttrs relayed {
     "modprobe.d/99-camera-relay-loopback.conf".text = ''
       # width/height/max_*: without a fixed format declared at module load,
       # the loopback device has no known capability until the on-demand relay
@@ -391,7 +400,7 @@ lib.mkIf config.my.samsung-galaxybook.enable {
     "wireplumber/main.lua.d/52-no-libcamera-monitor.lua".text = wireplumberNoLibcameraLua;
   };
 
-  systemd.user.services.camera-relay = {
+  systemd.user.services.camera-relay = lib.mkIf relayed {
     description = "Camera Relay (on-demand libcamera to v4l2loopback)";
     after = [ "pipewire.service" "wireplumber.service" ];
     wantedBy = [ "default.target" ];
