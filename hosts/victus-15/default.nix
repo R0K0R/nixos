@@ -398,5 +398,13 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  /*
+    This host builds its own tuned toolchain, which no public cache has: a GC
+    without keep-outputs deletes it, and the next change to a tuned package
+    compiles LLVM again. Costs about 110 GiB of store (2026-12-26). To drop it
+    all once: `sudo nix-collect-garbage --option keep-outputs false`.
+  */
+  nix.settings.keep-outputs = true;
+
   system.stateVersion = "26.05";
 }
