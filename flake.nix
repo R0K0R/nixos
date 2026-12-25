@@ -594,6 +594,11 @@
         path = ./templates/home;
         description = "Standalone home-manager repo on top of this system flake's homeLib";
       };
+      # The same for one person on one host who wants a folder, not a repo.
+      templates.home-simple = {
+        path = ./templates/home-simple;
+        description = "One-file home on top of this system flake's homeLib, no git needed";
+      };
       homeModules.default = homeFeatures;
 
       /*
