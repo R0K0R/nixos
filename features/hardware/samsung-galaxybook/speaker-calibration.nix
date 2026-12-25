@@ -14,14 +14,19 @@
   This machine's Windows never ran that service, so there is no stored value
   to read (~/git_shit/dsm-extract/samsung/README.md). Here:
 
-    speaker-calibrate      (the user) pink noise for a few seconds -- it
-                           reaches woofers AND tweeters; a sine only reached
-                           the band it was in -- and, while it plays,
-                           `sudo max98390-cal calibrate`
-    max98390-cal calibrate (root) the patch's dsm_calibrate on each amp, a
-                           pair check (the two woofers, and the two tweeters,
-                           must agree within 20 %, like the service's "Do not
-                           Normal apply"), then the references saved
+  WOOFERS ONLY (amps 0 and 1). The tweeter blob leaves bit 0 of DSMIG_EN
+  (0x23E0 = 0x20, woofers 0x21) off and its thermal filter at zero, so the
+  tweeter amps never measure: dsm_rdc stays "No data available" whatever
+  plays (register dump with noise playing, 2026-12-26). Their reference is
+  unused then, and stays the blob's. Until that day this script waited for all
+  four amps and so never saved anything.
+
+    speaker-calibrate      (the user) pink noise for a few seconds and, while
+                           it plays, `sudo max98390-cal calibrate`
+    max98390-cal calibrate (root) the patch's dsm_calibrate on each woofer amp,
+                           a pair check (they must agree within 20 %, like the
+                           service's "Do not Normal apply"), then the
+                           references saved
     max98390-cal apply     (root) the saved references written back: at boot,
                            and after every resume AFTER fixes.nix's rebind,
                            which reloads the blob and with it the Chromebook
@@ -69,10 +74,10 @@ let
         calibrate)
           [ "$(id -u)" = 0 ] || { echo "max98390-cal calibrate: run as root" >&2; exit 1; }
           declare -A rdc ref old
-          for i in 0 1 2 3; do old[$i]=$(cat "$(amp "$i")/dsm_ref_rdc"); done
+          for i in 0 1; do old[$i]=$(cat "$(amp "$i")/dsm_ref_rdc"); done
           # A failed or rejected run must not leave its references in the amps.
-          restore() { for i in 0 1 2 3; do echo "''${old[$i]}" > "$(amp "$i")/dsm_ref_rdc" || true; done; }
-          for i in 0 1 2 3; do
+          restore() { for i in 0 1; do echo "''${old[$i]}" > "$(amp "$i")/dsm_ref_rdc" || true; done; }
+          for i in 0 1; do
             if ! echo 1 > "$(amp "$i")/dsm_calibrate"; then
               echo "amp $i: calibration failed (idle amp, or Rdc out of 2-16 ohm; see journalctl -k)" >&2
               restore; exit 1
@@ -80,15 +85,11 @@ let
             rdc[$i]=$(cat "$(amp "$i")/dsm_rdc")
             ref[$i]=$(cat "$(amp "$i")/dsm_ref_rdc")
           done
-          # Pairs: 0/1 and 2/3 are the same speaker type (woofers, tweeters).
-          for p in 01 23; do
-            a=''${p:0:1} b=''${p:1:1}
-            awk -v x="''${rdc[$a]}" -v y="''${rdc[$b]}" 'BEGIN { d = (x > y ? x - y : y - x) / (x > y ? x : y); exit !(d <= 0.20) }' \
-              || { echo "amps $a/$b disagree: ''${rdc[$a]} vs ''${rdc[$b]} mohm -- not saved" >&2; restore; exit 1; }
-          done
-          for i in 0 1 2 3; do echo "$i ''${ref[$i]}"; done | save
+          awk -v x="''${rdc[0]}" -v y="''${rdc[1]}" 'BEGIN { d = (x > y ? x - y : y - x) / (x > y ? x : y); exit !(d <= 0.20) }' \
+            || { echo "amps 0/1 disagree: ''${rdc[0]} vs ''${rdc[1]} mohm -- not saved" >&2; restore; exit 1; }
+          for i in 0 1; do echo "$i ''${ref[$i]}"; done | save
           cp "$state" "$dir/first_ref_rdc"
-          for i in 0 1 2 3; do echo "amp $i: Rdc ''${rdc[$i]} mohm, reference ''${ref[$i]}"; done
+          for i in 0 1; do echo "amp $i: Rdc ''${rdc[$i]} mohm, reference ''${ref[$i]}"; done
           echo "saved to $state"
           ;;
         auto)
@@ -97,7 +98,7 @@ let
           samples=""
           for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
             line=""
-            for i in 0 1 2 3; do
+            for i in 0 1; do
               v=$(cat "$(amp "$i")/dsm_rdc" 2>/dev/null) || exit 0
               line="$line $v"
             done
@@ -105,7 +106,7 @@ let
             sleep "''${MAX98390_CAL_STEP:-1}"
           done
           cur=""
-          for i in 0 1 2 3; do cur="$cur $(cat "$(amp "$i")/dsm_ref_rdc")"; done
+          for i in 0 1; do cur="$cur $(cat "$(amp "$i")/dsm_ref_rdc")"; done
           first=$dir/first_ref_rdc
           [ -e "$first" ] || first=/dev/null
           saved=$state
@@ -118,23 +119,23 @@ let
               while ((getline l < first) > 0) { split(l, a, " "); f[a[1]] = a[2] }
               split(cur, c, " ")
             }
-            { for (i = 0; i < 4; i++) { v = $(i + 1); sum[i] += v; if (NR == 1 || v < lo[i]) lo[i] = v; if (v > hi[i]) hi[i] = v } }
+            { for (i = 0; i < 2; i++) { v = $(i + 1); sum[i] += v; if (NR == 1 || v < lo[i]) lo[i] = v; if (v > hi[i]) hi[i] = v } }
             END {
               if (bad) exit 1
-              for (i = 0; i < 4; i++) {
+              for (i = 0; i < 2; i++) {
                 m[i] = sum[i] / NR
                 if (m[i] < 2000 || m[i] > 16000) no("amp " i ": " m[i] " mohm is out of range")
                 if (hi[i] > 1.2 * m[i] || lo[i] < 0.8 * m[i]) no("amp " i ": unstable, " lo[i] "-" hi[i] " mohm")
               }
-              for (i = 0; i < 4; i += 2) if (m[i] > 1.2 * m[i+1] || m[i+1] > 1.2 * m[i]) no("amps " i "/" i+1 " disagree: " m[i] " vs " m[i+1] " mohm")
-              for (i = 0; i < 4; i++) {
+              if (m[0] > 1.2 * m[1] || m[1] > 1.2 * m[0]) no("amps 0/1 disagree: " m[0] " vs " m[1] " mohm")
+              for (i = 0; i < 2; i++) {
                 out[i] = s[i]
                 if (!have) {
                   # The first one. The reference itself coming back would be
-                  # no measurement (the blob has 7.09 and 6.39 ohm).
+                  # no measurement (the blob has 7.09 ohm).
                   d = m[i] / mohm(c[i + 1])
                   if (d > 0.98 && d < 1.02) no("amp " i ": reads back the reference, not a measurement")
-                  if (i < 2 && (m[i] > 1.2 * woofer || m[i] < 0.8 * woofer)) no("amp " i ": " m[i] " mohm, expected about " woofer)
+                  if (m[i] > 1.2 * woofer || m[i] < 0.8 * woofer) no("amp " i ": " m[i] " mohm, expected about " woofer)
                   out[i] = int(268435456 * 937000 / 65536 / m[i]); changed = 1
                 } else {
                   old = mohm(s[i])
@@ -144,7 +145,7 @@ let
                 }
               }
               if (!changed) exit 1
-              for (i = 0; i < 4; i++) print i, out[i]
+              for (i = 0; i < 2; i++) print i, out[i]
             }'); then
             echo "$new" | save
             [ -e "$dir/first_ref_rdc" ] || cp "$state" "$dir/first_ref_rdc"
