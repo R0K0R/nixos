@@ -193,6 +193,13 @@ in
   */
   "age/copykiller-credentials.age".publicKeys = [ galaxybook ];
 
+  /*
+    KAIST library login (KAISTLIB_ID= / KAISTLIB_PW= lines): the shared KSA account from the ksain notice, read
+    only by the kaistlib-auth system user -- features/apps/kaistlib-login. Same point as copykiller's: r0k0r
+    and any agent running as r0k0r cannot read it.
+  */
+  "age/kaistlib-credentials.age".publicKeys = [ galaxybook ];
+
   # OpenVPN profile, credentials inline -- features/openvpn/nixos.nix.
   "age/openvpn-profile.age".publicKeys = [ galaxybook ];
 

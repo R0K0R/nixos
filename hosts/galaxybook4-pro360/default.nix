@@ -352,6 +352,12 @@
       enable = builtins.pathExists ../../age/copykiller-credentials.age;
       credentialsSecret = ../../age/copykiller-credentials.age;
     };
+    # The same for the KAIST library (shared KSA account) and its MCP server --
+    # features/apps/kaistlib-login.
+    kaistlib-login = {
+      enable = builtins.pathExists ../../age/kaistlib-credentials.age;
+      credentialsSecret = ../../age/kaistlib-credentials.age;
+    };
 
     # X-Folding RGB Bluetooth keyboard: natural scroll on its trackpad without
     # inverting pinch-zoom (the firmware sends pinch as Ctrl + wheel).
