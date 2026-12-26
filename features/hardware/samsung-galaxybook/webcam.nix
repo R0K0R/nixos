@@ -246,8 +246,24 @@ let
     table.insert(v4l2_monitor.rules, rule)
   '';
 
+  /*
+    The IPU6's 48 raw capture nodes. Disabling their NODES alone left 48
+    "ipu6" DEVICES that apps listing cameras still showed, and that never give
+    a picture (2026-12-26); the device rule is the one nixpkgs' hardware.ipu6
+    uses.
+  */
   wireplumberConfRule = ''
     monitor.v4l2.rules = [
+      {
+        matches = [
+          { device.product.name = "ipu6" }
+        ]
+        actions = {
+          update-props = {
+            device.disabled = true
+          }
+        }
+      }
       {
         matches = [
           { node.name = "~v4l2_input.pci-0000_00_05*" }
