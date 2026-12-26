@@ -381,7 +381,7 @@
       # victus-15 first: it builds and holds the worlds; yulee is shared and often loaded.
       # Take a host out of this list while it is parked: an unreachable
       # substituter costs a connect timeout per lookup.
-      substituters = [ "http://victus-15:5000" "http://yulee:5000" ];
+      substituters = [ "http://victus-15:5000" /* "http://yulee:5000" */ ];
       trustedPublicKeys = [
         "yulee-1:KgdwkCN5m+hewJTk+A05PjwI3BbnZAE9NW2n634N7vM="
         "victus-15-1:W5OP8VVbu7Q7z2o5grHJ5Zp+ynm536+QVv+b8fBQJlQ="
@@ -395,6 +395,7 @@
           # world build.
           maxJobs = 16;
           speedFactor = 10;
+          enable = false;
           # No gccarch-meteorlake -- see victus-15 below. Neither peer is an
           # Intel machine, and neither is asked to EXECUTE meteorlake code:
           # buildPlatform.canExecute hostPlatform is false here, so build-time
