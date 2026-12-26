@@ -1,5 +1,5 @@
 {
-  capturedAt = "2026-11-27T06:33:55Z";
+  capturedAt = "2026-12-26T16:24:19Z";
   names = [
     "AMB-plugins"
     "ArchiSteamFarm"
@@ -221,7 +221,6 @@
     "adios2"
     "adlplug"
     "adminer"
-    "adminerevo"
     "adminneo"
     "adms"
     "adno"
@@ -304,6 +303,7 @@
     "agent-browser"
     "agent-safehouse"
     "agentaps"
+    "agentic-radar"
     "agentsploit"
     "agevault"
     "agg"
@@ -319,6 +319,7 @@
     "ahcpd"
     "ahk_x11"
     "ahoy"
+    "ai5-sdl2"
     "aiac"
     "aichat"
     "aide"
@@ -485,7 +486,6 @@
     "altair"
     "altdns"
     "altermime"
-    "alterware-launcher"
     "alterx"
     "althttpd"
     "altserver-linux"
@@ -706,9 +706,9 @@
     "apacheHttpd"
     "apacheHttpd_2_4"
     "apacheKafka"
-    "apacheKafka_4_1"
     "apacheKafka_4_2"
     "apacheKafka_4_3"
+    "apacheKafka_4_4"
     "apachetomcatscanner"
     "apbs"
     "apc-temp-fetch"
@@ -829,6 +829,7 @@
     "aranym"
     "arashi"
     "aravis"
+    "arbitre"
     "arc-icon-theme"
     "arc-kde-theme"
     "arc-theme"
@@ -989,6 +990,7 @@
     "asciinema-agg"
     "asciinema-scenario"
     "asciinema_3"
+    "asciipat"
     "asciiquarium"
     "asciiquarium-transparent"
     "asdbctl"
@@ -1131,6 +1133,7 @@
     "audiofile"
     "audiomatch"
     "audion"
+    "audioreach-topology"
     "audiosource"
     "audiothekar"
     "audiowaveform"
@@ -1143,6 +1146,7 @@
     "augustus"
     "augustus-go"
     "aurea"
+    "aurelia"
     "aurral"
     "aurulent-sans"
     "ausaxs"
@@ -1219,8 +1223,8 @@
     "avalanche-cli"
     "avalanchego"
     "avalonia"
-    "avalonia-ilspy"
     "avbroot"
+    "avcpp"
     "avd-fw"
     "avdl"
     "avdump3"
@@ -1256,6 +1260,7 @@
     "awesome"
     "awesomebump"
     "awk-language-server"
+    "awkaster"
     "aws-adfs"
     "aws-assume-role"
     "aws-c-auth"
@@ -1373,7 +1378,6 @@
     "badgemagic-rs"
     "badger"
     "badkeys"
-    "badlion-client"
     "badness"
     "badrobot"
     "badsecrets"
@@ -1381,6 +1385,7 @@
     "baekmuk-ttf"
     "bagels"
     "bagr"
+    "bai-jamjuree-font"
     "baidupcs-go"
     "baikal"
     "bakelite"
@@ -1429,6 +1434,7 @@
     "bartender"
     "bartib"
     "basalt"
+    "basalt-llm"
     "basalt-monado"
     "base16-schemes"
     "base16-shell-preview"
@@ -1617,6 +1623,7 @@
     "bevelbar"
     "beyond-all-reason"
     "beyond-identity"
+    "bezel"
     "bfcal"
     "bfetch"
     "bfg-repo-cleaner"
@@ -1688,6 +1695,7 @@
     "biodiff"
     "biome"
     "bionic"
+    "bionic-prebuilt"
     "bionic-translation"
     "biosdevname"
     "bip"
@@ -1734,6 +1742,7 @@
     "bitwarden-directory-connector-cli"
     "bitwarden-menu"
     "bitwig-studio"
+    "bitwig-studio-beta"
     "bitwig-studio3"
     "bitwig-studio4"
     "bitwig-studio5"
@@ -1874,6 +1883,7 @@
     "bochs"
     "bodoni-moda"
     "boehmgc"
+    "bofhound"
     "bogofilter"
     "bogofilter-db"
     "bogofilter-sqlite"
@@ -1919,17 +1929,15 @@
     "boost-sml"
     "boost178"
     "boost179"
-    "boost180"
     "boost181"
-    "boost182"
     "boost183"
     "boost186"
     "boost187"
     "boost188"
-    "boost189"
     "boost190"
     "boost191"
     "boost192"
+    "boost193"
     "booster"
     "boot"
     "bootc"
@@ -2024,7 +2032,7 @@
     "briar-desktop"
     "brickd"
     "brickstore"
-    "bridge-utils"
+    "bricolage-grotesque"
     "brig"
     "brightnessctl"
     "brill"
@@ -2059,6 +2067,7 @@
     "brscan5"
     "bruijn"
     "bruno"
+    "bruno-bin"
     "bruno-cli"
     "brunsli"
     "brush"
@@ -2263,6 +2272,7 @@
     "c64-debugger"
     "c99sh"
     "cabal-cli"
+    "cabal-gild"
     "cabal-install"
     "cabal2nix"
     "cabal2nix-unwrapped"
@@ -2389,6 +2399,7 @@
     "capstone_4"
     "captive-browser"
     "capture"
+    "capy"
     "capypdf"
     "carapace"
     "carapace-bridge"
@@ -2496,6 +2507,8 @@
     "cargo-pgrx_0_18_0"
     "cargo-pgrx_0_19_0"
     "cargo-pgrx_0_19_1"
+    "cargo-pgrx_0_19_4"
+    "cargo-pgrx_0_20_1"
     "cargo-pio"
     "cargo-play"
     "cargo-plumbing"
@@ -2557,6 +2570,7 @@
     "carps-cups"
     "cartero"
     "carto"
+    "cartography"
     "cartridges"
     "casacore"
     "casacpp"
@@ -2581,6 +2595,7 @@
     "cat9-wrapped"
     "cataclysm-dda"
     "cataclysm-dda-git"
+    "catacombgl"
     "catalyst"
     "catamaran"
     "catatonit"
@@ -2806,6 +2821,7 @@
     "ch341eeprom"
     "chafa"
     "chain-bench"
+    "chainctl"
     "chainsaw"
     "chalk"
     "chamber"
@@ -2850,6 +2866,7 @@
     "chayang"
     "chcase"
     "cheat"
+    "cheat-engine"
     "cheating-daddy"
     "check"
     "check-if-email-exists"
@@ -2880,6 +2897,7 @@
     "chess-clock"
     "chess-tui"
     "chessdb"
+    "chessh"
     "chessx"
     "chewing-editor"
     "chez"
@@ -3037,7 +3055,6 @@
     "clash-meta"
     "clash-nyanpasu"
     "clash-rs"
-    "clash-verge-rev"
     "clashtui"
     "clasp-common-lisp"
     "classicube"
@@ -3325,6 +3342,7 @@
     "codecov-cli"
     "codecrafters-cli"
     "codecserver"
+    "codediff-watcher"
     "codefresh"
     "codegrab"
     "codegraph"
@@ -3482,6 +3500,7 @@
     "concord"
     "concord-tui"
     "concurrently"
+    "concurrentqueue"
     "conda"
     "conduit"
     "conduktor-ctl"
@@ -3564,6 +3583,8 @@
     "cook-framework"
     "cookiecutter"
     "cool-retro-term"
+    "coolercontrol-gui"
+    "coolercontrold"
     "coolreader"
     "cooper"
     "cooper-hewitt"
@@ -3687,6 +3708,7 @@
     "cosmic-sound-theme"
     "cosmic-store"
     "cosmic-term"
+    "cosmic-theme-bundles"
     "cosmic-viewer"
     "cosmic-wallpapers"
     "cosmic-workspaces-epoch"
@@ -3890,8 +3912,6 @@
     "crystal"
     "crystal-dock"
     "crystal2nix"
-    "crystal_1_14"
-    "crystal_1_15"
     "crystal_1_16"
     "crystal_1_17"
     "crystal_1_18"
@@ -3922,6 +3942,7 @@
     "css-checker"
     "css-html-js-minify"
     "css-variables-language-server"
+    "cssmodules-language-server"
     "csso-cli"
     "csv-tui"
     "csv2latex"
@@ -3961,6 +3982,7 @@
     "cubicle"
     "cubicsdr"
     "cubiomes-viewer"
+    "cubyz"
     "cucumber"
     "cuda-oxide"
     "cudatext"
@@ -3971,6 +3993,7 @@
     "cue"
     "cue2pops"
     "cuelsp"
+    "cuenv"
     "cuetools"
     "cuetsy"
     "culmus"
@@ -4211,7 +4234,6 @@
     "dayon"
     "dazel"
     "db"
-    "db-rest"
     "db4"
     "db48"
     "db5"
@@ -4355,6 +4377,7 @@
     "defaultbrowser"
     "deff"
     "defmt-print"
+    "defold"
     "defuddle"
     "defuddle-cli"
     "degate"
@@ -4416,7 +4439,6 @@
     "descent3-unwrapped"
     "desed"
     "design"
-    "desk-exec"
     "deskew"
     "deskflow"
     "deskreen"
@@ -4519,6 +4541,7 @@
     "didyoumean"
     "dieHook"
     "diebahn"
+    "diego"
     "dieharder"
     "diesel-cli"
     "diesel-cli-ext"
@@ -4562,7 +4585,6 @@
     "dino"
     "diod"
     "diodon"
-    "dioxionary"
     "dioxus-cli"
     "dipc"
     "dippi"
@@ -4577,6 +4599,7 @@
     "direvent"
     "direwolf"
     "direwolf-unstable"
+    "dirlock"
     "dirsearch"
     "dirstalk"
     "dirstat-rs"
@@ -4621,11 +4644,11 @@
     "disnix-web-service"
     "disnixos"
     "disorderfs"
+    "dispatcharr"
     "display3d"
     "displaycal"
     "displaylink"
     "dissent"
-    "distant"
     "distcc"
     "distccMasquerade"
     "distgen"
@@ -4771,6 +4794,7 @@
     "docker-color-output"
     "docker-compose"
     "docker-compose-language-service"
+    "docker-credential-atcr"
     "docker-credential-env"
     "docker-credential-gcr"
     "docker-credential-helpers"
@@ -4872,6 +4896,7 @@
     "dotenvy"
     "dotfiles"
     "dotherside"
+    "dotmatch"
     "dotnet-aspnetcore"
     "dotnet-aspnetcore_10"
     "dotnet-aspnetcore_11"
@@ -4960,11 +4985,13 @@
     "dri-pkgconfig-stub"
     "drift"
     "driftctl"
+    "driftmusic"
     "driftnet"
     "drill"
     "drip"
     "drive"
     "drm_info"
+    "droast"
     "drogon"
     "droidcam"
     "droidmote"
@@ -4993,7 +5020,6 @@
     "dsearch"
     "dsf2flac"
     "dsnet"
-    "dsniff"
     "dsp"
     "dsq"
     "dsremote"
@@ -5066,6 +5092,7 @@
     "dune3d"
     "dune_2"
     "dune_3"
+    "dungeondraft"
     "dunst"
     "duo-unix"
     "dupd"
@@ -5091,6 +5118,7 @@
     "dux-files"
     "dux-gop"
     "dux-greeter"
+    "dux-qt-runtime"
     "dux-search"
     "dux-shell"
     "dvb-apps"
@@ -5135,7 +5163,6 @@
     "dylib"
     "dynacat"
     "dynamic-colors"
-    "dynamic-wallpaper"
     "dynamips"
     "dynamodb-local"
     "dynarmic"
@@ -5200,6 +5227,7 @@
     "ec2-instance-selector"
     "ec2-metadata-mock"
     "ec2stepshell"
+    "eca"
     "ecapture"
     "ecasound"
     "ecc"
@@ -5224,13 +5252,13 @@
     "ectool"
     "ecwolf"
     "ed"
-    "ed-odyssey-materials-helper"
     "edac-utils"
     "edb"
     "eddie"
     "eddy"
     "eden"
     "edencommon"
+    "edgepad"
     "edgetpu-compiler"
     "edgetx"
     "edhm-ui"
@@ -5262,6 +5290,7 @@
     "eemusic"
     "eepers"
     "eff"
+    "effectcraft"
     "efficient-compression-tool"
     "effitask"
     "efibooteditor"
@@ -5274,7 +5303,6 @@
     "efont-unicode"
     "eg25-manager"
     "egctl"
-    "eget"
     "egg2nix"
     "eggdbus"
     "eggdrop"
@@ -5326,23 +5354,14 @@
     "electron-bin"
     "electron-cash"
     "electron-chromedriver"
-    "electron-chromedriver_39"
-    "electron-chromedriver_40"
     "electron-chromedriver_41"
-    "electron-chromedriver_42"
     "electron-chromedriver_43"
     "electron-chromedriver_44"
     "electron-chromedriver_45"
     "electron-fiddle"
     "electron-mail"
-    "electron_39"
-    "electron_39-bin"
-    "electron_40"
-    "electron_40-bin"
     "electron_41"
     "electron_41-bin"
-    "electron_42"
-    "electron_42-bin"
     "electron_43"
     "electron_43-bin"
     "electron_44"
@@ -5367,6 +5386,7 @@
     "elf-dissector"
     "elf-header-real"
     "elf-info"
+    "elf-tools"
     "elf2nucleus"
     "elf2uf2-rs"
     "elfcat"
@@ -5383,7 +5403,6 @@
     "elixir"
     "elixir-ls"
     "elixir_1_18"
-    "elixir_1_19"
     "eliza"
     "elk"
     "elkhound"
@@ -5539,6 +5558,7 @@
     "epeg"
     "epgstation"
     "ephemeralpg"
+    "epic-games-launcher"
     "epic5"
     "epilys-bb"
     "epiphany"
@@ -5668,6 +5688,7 @@
     "evdevhook2"
     "evdevremapkeys"
     "evebox"
+    "evelens"
     "evemu"
     "eventlog"
     "eventstat"
@@ -5845,7 +5866,6 @@
     "falco"
     "falco-plugin-container"
     "falcoctl"
-    "falkor"
     "fallout-ce"
     "fallout2-ce"
     "famistudio"
@@ -5996,6 +6016,8 @@
     "fcitx5-table-extra"
     "fcitx5-table-other"
     "fcitx5-tokyonight"
+    "fcitx5-vinput"
+    "fcitx5-vinput-lite"
     "fcl"
     "fclones"
     "fclones-gui"
@@ -6004,6 +6026,7 @@
     "fcrackzip"
     "fcron"
     "fd"
+    "fdip"
     "fdk-aac-encoder"
     "fdk_aac"
     "fdm"
@@ -6362,8 +6385,6 @@
     "flockit"
     "flood"
     "flood-for-transmission"
-    "floorp-bin"
-    "floorp-bin-unwrapped"
     "flootty"
     "flopoco"
     "florist"
@@ -6419,6 +6440,7 @@
     "fluxcd"
     "fluxcd-operator"
     "fluxcd-operator-mcp"
+    "fluxer-bin"
     "fluxer-canary-bin"
     "flvstreamer"
     "flwrap"
@@ -6427,6 +6449,7 @@
     "flyctl"
     "flye"
     "flying-carpet"
+    "flyline"
     "flyspray"
     "flytectl"
     "flyway"
@@ -6454,6 +6477,7 @@
     "fnox"
     "focus"
     "focus-stack"
+    "focustimer"
     "focuswriter"
     "foks"
     "foks-server"
@@ -6636,7 +6660,6 @@
     "foxglove-cli"
     "foxglove-studio"
     "foxmarks"
-    "foxotron"
     "fp16"
     "fparser"
     "fpart"
@@ -6928,6 +6951,7 @@
     "game-devices-udev-rules"
     "game-music-emu"
     "game-rs"
+    "gameconf"
     "gamemac"
     "gamemode"
     "gamenetworkingsockets"
@@ -6952,10 +6976,9 @@
     "gaphor"
     "gapless"
     "gappa"
-    "garage"
-    "garage_1"
-    "garage_1_x"
+    "garage-webadmin"
     "garage_2"
+    "garage_3"
     "garamond-libre"
     "garble"
     "garcon"
@@ -6964,6 +6987,7 @@
     "gargoyle"
     "garm"
     "garm-provider-incus"
+    "garm-reconcile"
     "garmin-grafana"
     "garmindb"
     "garnet"
@@ -7426,6 +7450,7 @@
     "git-run"
     "git-secret"
     "git-secrets"
+    "git-seriate"
     "git-series"
     "git-sim"
     "git-sizer"
@@ -7436,6 +7461,7 @@
     "git-statuses"
     "git-subrepo"
     "git-subtrac"
+    "git-surgeon"
     "git-sync"
     "git-team"
     "git-test"
@@ -7473,6 +7499,7 @@
     "gitcs"
     "gitea"
     "gitea-actions-runner"
+    "gitea-cli"
     "gitea-mcp-server"
     "giter8"
     "gitfetch"
@@ -7583,6 +7610,7 @@
     "glaxnimate"
     "glaze"
     "glbinding"
+    "glci"
     "gle"
     "gleam"
     "glee"
@@ -7607,6 +7635,7 @@
     "glibtool"
     "glicol-cli"
     "glide-media-player"
+    "gliden64"
     "glider"
     "glirc"
     "glitchtip"
@@ -7744,7 +7773,6 @@
     "gnome-randr"
     "gnome-remote-desktop"
     "gnome-robots"
-    "gnome-screenshot"
     "gnome-secrets"
     "gnome-session"
     "gnome-session-ctl"
@@ -7809,8 +7837,8 @@
     "gnupg-pkcs11-scd"
     "gnupg1"
     "gnupg1compat"
-    "gnupg24"
     "gnupgMinimal"
+    "gnupg_25_experimental"
     "gnuplot"
     "gnuplot_aquaterm"
     "gnuplot_qt"
@@ -7987,6 +8015,9 @@
     "godot_4_7"
     "godot_4_7-export-templates-bin"
     "godot_4_7-mono"
+    "godot_4_8"
+    "godot_4_8-export-templates-bin"
+    "godot_4_8-mono"
     "godotpcktool"
     "godspeed"
     "godsvg"
@@ -7994,6 +8025,7 @@
     "goeland"
     "gof5"
     "gofaxip"
+    "gofer"
     "goffice"
     "gofish"
     "goflow"
@@ -8004,6 +8036,7 @@
     "gogcli"
     "gogdl"
     "gogetdoc"
+    "gogg"
     "gogh"
     "gogogadget"
     "gogui"
@@ -8067,6 +8100,7 @@
     "goofys"
     "google-alloydb-auth-proxy"
     "google-amber"
+    "google-api-java-client"
     "google-authenticator"
     "google-chat-linux"
     "google-chrome"
@@ -8101,10 +8135,10 @@
     "goperf"
     "gopher"
     "gopher64"
-    "gopher64-netplay-server"
     "gophernicus"
     "gophernotes"
     "gophertube"
+    "gophie"
     "gophish"
     "gopkgs"
     "goplantuml"
@@ -8367,6 +8401,7 @@
     "gridcoin-research"
     "gridcoin-researchd"
     "gridcraft"
+    "gridline"
     "gridlock"
     "gridtracker"
     "gridtracker2"
@@ -8393,6 +8428,8 @@
     "groestlcoin"
     "groestlcoind"
     "groff"
+    "groff-full"
+    "grok-bot"
     "grok-build"
     "grok-cli"
     "gromacs"
@@ -8644,6 +8681,7 @@
     "gyroflow-bin"
     "gz-cmake"
     "gz-math"
+    "gz-tools"
     "gz-utils"
     "gzdoom"
     "gzrt"
@@ -8821,11 +8859,11 @@
     "hdf5"
     "hdf5-blosc"
     "hdf5-cpp"
+    "hdf5-external-filter-plugins"
     "hdf5-fortran"
     "hdf5-fortran-mpi"
     "hdf5-mpi"
     "hdf5-threadsafe"
-    "hdf5_2"
     "hdfview"
     "hdl-dump"
     "hdos"
@@ -8954,6 +8992,7 @@
     "hfsutils"
     "hgrep"
     "hh-suite"
+    "hhc"
     "hheretic"
     "hhexen"
     "hhpc"
@@ -8977,14 +9016,18 @@
     "highlight-pointer"
     "highs"
     "highscore"
-    "highscore-blastem"
     "highscore-bsnes"
-    "highscore-desmume"
-    "highscore-gearsystem"
+    "highscore-genesis-plus-gx"
     "highscore-mednafen"
+    "highscore-melonds"
     "highscore-mgba"
     "highscore-mupen64plus"
+    "highscore-mupen64plus-core"
+    "highscore-mupen64plus-rsp-hle"
+    "highscore-mupen64plus-rsp-parallel"
+    "highscore-mupen64plus-video-parallel"
     "highscore-nestopia"
+    "highscore-picodrive"
     "highscore-prosystem"
     "highscore-sameboy"
     "highscore-stella"
@@ -8996,6 +9039,7 @@
     "himalaya"
     "himitsu"
     "hindsight-api-slim"
+    "hindsight-cli"
     "hinit"
     "hinoirisetr"
     "hired"
@@ -9019,6 +9063,7 @@
     "hledger-fmt"
     "hledger-iadd"
     "hledger-interest"
+    "hledger-lsp"
     "hledger-ui"
     "hledger-utils"
     "hledger-web"
@@ -9193,10 +9238,10 @@
     "huion-switcher"
     "hujsonfmt"
     "hullcaster"
+    "humanbound"
     "humanfriendly"
     "humanity-icon-theme"
     "humblebundle-downloader"
-    "humility"
     "humioctl"
     "huniq"
     "hunk"
@@ -9240,6 +9285,7 @@
     "hyfetch"
     "hygg"
     "hylafaxplus"
+    "hyne"
     "hyp"
     "hyp2mat"
     "hyper"
@@ -9270,6 +9316,7 @@
     "hyprfreeze"
     "hyprgraphics"
     "hypridle"
+    "hypriv"
     "hyprkeys"
     "hyprland"
     "hyprland-activewindow"
@@ -9301,6 +9348,7 @@
     "hyprpwcenter"
     "hyprquickframe"
     "hyprscratch"
+    "hyprscreenshot"
     "hyprshade"
     "hyprshell"
     "hyprshot"
@@ -9444,6 +9492,7 @@
     "id3lib"
     "id3v2"
     "ida-free"
+    "ida-pro"
     "idasen"
     "idb-companion"
     "ideamaker"
@@ -9461,6 +9510,8 @@
     "idutils"
     "ieda"
     "ietf-cli"
+    "iets"
+    "ifcopenshell"
     "ifdnfc"
     "ifdnfc-nci"
     "ifdtool"
@@ -9478,6 +9529,7 @@
     "ifwifi"
     "igir"
     "igmpproxy"
+    "igname"
     "ignite-cli"
     "ignition"
     "igprof"
@@ -9567,6 +9619,7 @@
     "immudb"
     "imnodes"
     "impacket-rs"
+    "impacto"
     "impactor"
     "impala"
     "impl"
@@ -9698,6 +9751,7 @@
     "intel-llvm"
     "intel-lpmd"
     "intel-media-driver"
+    "intel-media-driver-free"
     "intel-media-sdk"
     "intel-npu-driver"
     "intel-ocl"
@@ -9799,7 +9853,6 @@
     "ipfetch"
     "ipfs-cluster"
     "ipfs-upload-client"
-    "ipget"
     "ipgrep"
     "ipinfo"
     "iplan"
@@ -9857,6 +9910,8 @@
     "ironicclient"
     "ironwail"
     "irony-server"
+    "irori"
+    "irori-unwrapped"
     "irpf"
     "irqbalance"
     "irrd"
@@ -9963,6 +10018,7 @@
     "jadx"
     "jaeles"
     "jaero"
+    "jagex-launcher"
     "jags"
     "jai"
     "jai-jail"
@@ -10036,6 +10092,8 @@
     "jdk21_headless"
     "jdk25"
     "jdk25_headless"
+    "jdk27"
+    "jdk27_headless"
     "jdk8"
     "jdk8_headless"
     "jdk_headless"
@@ -10154,6 +10212,7 @@
     "joincap"
     "joker"
     "jol"
+    "jolt-physics"
     "jolt-tui"
     "jonquil"
     "jool-cli"
@@ -10206,6 +10265,7 @@
     "jre17_minimal"
     "jre21_minimal"
     "jre25_minimal"
+    "jre27_minimal"
     "jre8"
     "jre8_headless"
     "jre_headless"
@@ -10294,6 +10354,7 @@
     "julia_113"
     "julia_113-bin"
     "julius"
+    "julius-go"
     "jumanpp"
     "jump"
     "jumpapp"
@@ -10339,7 +10400,6 @@
     "k2tf"
     "k3d"
     "k3s"
-    "k3s_1_34"
     "k3s_1_35"
     "k3s_1_36"
     "k3s_1_37"
@@ -10356,6 +10416,7 @@
     "kafka-cmak"
     "kafka-delta-ingest"
     "kafkactl"
+    "kage"
     "kagen"
     "kaggle"
     "kahip"
@@ -10397,10 +10458,8 @@
     "kangaru"
     "kanha"
     "kanidm-provision"
-    "kanidmWithSecretProvisioning_1_10"
     "kanidmWithSecretProvisioning_1_11"
     "kanidmWithSecretProvisioning_1_12"
-    "kanidm_1_10"
     "kanidm_1_11"
     "kanidm_1_12"
     "kanif"
@@ -10443,6 +10502,7 @@
     "katagoWithCuda"
     "katana"
     "katawa-shoujo-re-engineered"
+    "kate-discord-rpc"
     "katex"
     "kati"
     "katriawm"
@@ -10512,6 +10572,7 @@
     "keepass-qrcodeview"
     "keepassxc"
     "keepassxc-go"
+    "keeper-commander"
     "keeperrl"
     "keepingyouawake"
     "keepmenu"
@@ -10824,7 +10885,6 @@
     "kronosnet"
     "krop"
     "krr"
-    "krunker"
     "krunkit"
     "krunner-vscodeprojects"
     "krunvm"
@@ -10970,6 +11030,7 @@
     "kvmtool"
     "kvrocks"
     "kwakd"
+    "kwi"
     "kwin-script-geometry-change"
     "kwok"
     "kwybars"
@@ -11031,11 +11092,14 @@
     "languagetool"
     "languagetool-rust"
     "lanraragi"
+    "lanzaboote-tool"
+    "lanzaboote-uefi-stub"
     "lao"
     "lapack"
     "lapack-ilp64"
     "lapack-reference"
     "lapce"
+    "lappverk"
     "laravel"
     "lark-cli"
     "lasem"
@@ -11077,6 +11141,7 @@
     "lazarus-qt6"
     "laze"
     "lazpaint"
+    "lazy-tmux"
     "lazycli"
     "lazycommit"
     "lazydocker"
@@ -11087,6 +11152,7 @@
     "lazymc"
     "lazynmap"
     "lazynpm"
+    "lazypeon"
     "lazyrsync"
     "lazyspotify"
     "lazysql"
@@ -11149,6 +11215,7 @@
     "lean-lsp-mcp"
     "lean4"
     "leanblueprint"
+    "leancrypto"
     "leangz"
     "leanify"
     "leaps"
@@ -11196,7 +11263,6 @@
     "lemmy-ui"
     "lemon"
     "lemon-graph"
-    "lemonade"
     "lemonbar"
     "lemonbar-xft"
     "lemurs"
@@ -11221,6 +11287,7 @@
     "lerna_8"
     "lerpn"
     "lesbar"
+    "leshade"
     "less"
     "lessc"
     "lesscpy"
@@ -11285,7 +11352,6 @@
     "libXdmcp"
     "libXext"
     "libXfixes"
-    "libXfont"
     "libXfont2"
     "libXft"
     "libXi"
@@ -11364,7 +11430,6 @@
     "libbde"
     "libbdplus"
     "libbfd"
-    "libbfd_2_38"
     "libbfio"
     "libbgcode"
     "libbladeRF"
@@ -11383,6 +11448,7 @@
     "libbutl"
     "libbytesize"
     "libc"
+    "libc7zip"
     "libcaca"
     "libcacard"
     "libcamera"
@@ -11399,6 +11465,7 @@
     "libcava"
     "libcbor"
     "libccd"
+    "libccp4"
     "libcdada"
     "libcdaudio"
     "libcddb"
@@ -11527,6 +11594,7 @@
     "libemf2svg"
     "libepoxy"
     "libepubgen"
+    "liberaforms"
     "liberal-crime-squad"
     "liberastika"
     "liberasurecode"
@@ -11608,8 +11676,6 @@
     "libgcc"
     "libgccjit"
     "libgcrypt"
-    "libgda5"
-    "libgda6"
     "libgdiplus"
     "libgdsii"
     "libgdstk"
@@ -11625,9 +11691,11 @@
     "libgff"
     "libgflow"
     "libghostty-vt"
+    "libghostty-vt-0_1"
     "libgig"
     "libgit2"
     "libgit2-glib"
+    "libgit2_2"
     "libglibutil"
     "libglut"
     "libglvnd"
@@ -11778,6 +11846,7 @@
     "libliftoff_0_4"
     "libliftoff_0_5"
     "liblinear"
+    "liblk"
     "libllvm"
     "liblo"
     "liblockfile"
@@ -11886,7 +11955,6 @@
     "libngspice"
     "libnice"
     "libnick"
-    "libnids"
     "libnitrokey"
     "libnixxml"
     "libnl"
@@ -11922,7 +11990,6 @@
     "libomemo-c"
     "libopaque"
     "libopcodes"
-    "libopcodes_2_38"
     "libopenaptx"
     "libopenglrecorder"
     "libopenmpt"
@@ -12091,8 +12158,8 @@
     "librespot-ma"
     "libresprite"
     "libressl"
-    "libressl_4_2"
     "libressl_4_3"
+    "libressl_4_4"
     "librest"
     "librest_1_0"
     "libreswan"
@@ -12143,6 +12210,7 @@
     "libsemanage"
     "libsepol"
     "libserdes"
+    "libserial"
     "libserialport"
     "libsfdo"
     "libshout"
@@ -12257,6 +12325,7 @@
     "libucontext"
     "libudev-devd"
     "libudev-garden"
+    "libudev-nihil"
     "libudev-zero"
     "libudev0-shim"
     "libudfread"
@@ -12352,7 +12421,7 @@
     "libxaw"
     "libxaw3d"
     "libxc"
-    "libxc_7"
+    "libxc_6"
     "libxcb"
     "libxcb-cursor"
     "libxcb-errors"
@@ -12376,7 +12445,6 @@
     "libxfce4util"
     "libxfce4windowing"
     "libxfixes"
-    "libxfont_1"
     "libxfont_2"
     "libxfs"
     "libxft"
@@ -12392,7 +12460,6 @@
     "libxlsxwriter"
     "libxmi"
     "libxml2"
-    "libxml2Python"
     "libxml2_13"
     "libxmlb"
     "libxmlxx"
@@ -12428,7 +12495,6 @@
     "libytnef"
     "libyubikey"
     "libyuv"
-    "libz"
     "libzakalwe"
     "libzbc"
     "libzbd"
@@ -12514,7 +12580,9 @@
     "limesurvey"
     "limine"
     "limine-full"
+    "limine-install-ng"
     "limitcpu"
+    "limnoria"
     "limo"
     "linalg"
     "linbox"
@@ -12571,6 +12639,7 @@
     "linux_6_18"
     "linux_6_6"
     "linux_7_3"
+    "linux_7_4"
     "linux_latest"
     "linux_logo"
     "linux_testing"
@@ -12578,6 +12647,7 @@
     "linux_xanmod_latest"
     "linux_xanmod_stable"
     "linux_zen"
+    "linuxconsoletools"
     "linuxdeploy"
     "linuxdeploy-plugin-qt"
     "linuxdoc-tools"
@@ -12595,6 +12665,7 @@
     "lipl"
     "lipo-go"
     "lips"
+    "lipx"
     "liquibase"
     "liquibase_redshift_extension"
     "liquid-dsp"
@@ -12662,7 +12733,6 @@
     "llama-swap"
     "llama-swap-minimal"
     "lld"
-    "lld_18"
     "lld_19"
     "lld_20"
     "lld_21"
@@ -12670,7 +12740,6 @@
     "lldap"
     "lldap-cli"
     "lldb"
-    "lldb_18"
     "lldb_19"
     "lldb_20"
     "lldb_21"
@@ -12687,7 +12756,6 @@
     "lls"
     "llvm"
     "llvm-manpages"
-    "llvm_18"
     "llvm_19"
     "llvm_20"
     "llvm_21"
@@ -12728,6 +12796,7 @@
     "localproxy"
     "localsearch"
     "localsend"
+    "localsend-cli"
     "localstack"
     "localtime"
     "localtunnel"
@@ -12762,6 +12831,8 @@
     "logmich"
     "logrotate"
     "logseq"
+    "logseq-og"
+    "logseq_2"
     "logstalgia"
     "logstash"
     "logstash-contrib"
@@ -12904,6 +12975,7 @@
     "lucenepp"
     "lucida-downloader"
     "lucide"
+    "luciole"
     "lucky-cli"
     "lucky-commit"
     "luckybackup"
@@ -13057,6 +13129,7 @@
     "maestro"
     "mafft"
     "mage"
+    "magento-cache-clean"
     "magento-cloud"
     "magic-enum"
     "magic-vlsi"
@@ -13083,12 +13156,14 @@
     "mailcap"
     "mailcatcher"
     "mailcheck"
+    "mailcraft"
     "maildir-rank-addr"
     "maildrop"
     "mailhog"
     "mailman"
     "mailman-hyperkitty"
     "mailman-web"
+    "mailmerge"
     "mailpit"
     "mailsend"
     "mailspring"
@@ -13168,6 +13243,7 @@
     "mapillary-desktop-uploader"
     "mapillary_tools"
     "maplestory-cursor"
+    "maplibre-native"
     "mapnik"
     "mapproxy"
     "mapscii"
@@ -13343,14 +13419,20 @@
     "mautrix-discord"
     "mautrix-gmessages"
     "mautrix-googlechat"
+    "mautrix-gvoice"
+    "mautrix-irc"
+    "mautrix-linkedin"
     "mautrix-meta"
     "mautrix-signal"
     "mautrix-slack"
     "mautrix-telegram"
+    "mautrix-twitter"
     "mautrix-whatsapp"
+    "mautrix-zulip"
     "maven"
     "maven3"
     "maven_4"
+    "mavlink-server"
     "mavlink2rest"
     "mavproxy"
     "mawk"
@@ -13382,6 +13464,7 @@
     "mbt"
     "mbtileserver"
     "mbuffer"
+    "mbuild"
     "mbusd"
     "mbutil"
     "mc"
@@ -13403,8 +13486,10 @@
     "mcomix"
     "mcontrolcenter"
     "mcp-clickhouse"
+    "mcp-discovery"
     "mcp-gateway"
     "mcp-grafana"
+    "mcp-hub"
     "mcp-k8s-go"
     "mcp-language-server"
     "mcp-nixos"
@@ -13511,6 +13596,7 @@
     "mediaelch"
     "mediaelch-qt5"
     "mediaelch-qt6"
+    "mediafire_rs"
     "mediagoblin"
     "mediaharbor"
     "mediainfo"
@@ -13623,6 +13709,7 @@
     "meshcore-cli"
     "meshlab"
     "meshoptimizer"
+    "meshstack-cli"
     "meshtastic"
     "meshtastic-web"
     "meshtasticd"
@@ -13633,6 +13720,7 @@
     "mesonlsp"
     "mesos-dns"
     "messer-slim"
+    "meta-package-manager"
     "metabase"
     "metabigor"
     "metacity"
@@ -13734,6 +13822,7 @@
     "mid2key"
     "middleclick"
     "midi-trigger"
+    "midicomp"
     "midicsv"
     "midimonster"
     "midivisualizer"
@@ -13751,6 +13840,7 @@
     "milkytracker"
     "mill"
     "millennium"
+    "millepede-ii"
     "miller"
     "millet"
     "millipixels"
@@ -13813,7 +13903,6 @@
     "minimp3"
     "mininet"
     "minio-certgen"
-    "minio-client"
     "minio-cpp"
     "minio-warp"
     "minion"
@@ -13879,6 +13968,7 @@
     "misskey"
     "mist"
     "mist-cli"
+    "mister-companion"
     "mistral-inference"
     "mistral-rs"
     "mistral-vibe"
@@ -14116,6 +14206,7 @@
     "moon-buggy"
     "moon-child-fe"
     "moon-phases"
+    "moonfin"
     "moonfire-nvr"
     "moonlight"
     "moonlight-embedded"
@@ -14167,6 +14258,7 @@
     "moria"
     "moribito"
     "morph"
+    "morphe-desktop"
     "morphosis"
     "morse-linux"
     "morse_cli"
@@ -14175,6 +14267,7 @@
     "mosdepth"
     "mosdns"
     "moserial"
+    "mosflm"
     "mosh"
     "moshi"
     "mosml"
@@ -14252,6 +14345,7 @@
     "mpdscribble"
     "mpeg2dec"
     "mpeghdec"
+    "mpf-check"
     "mpfi"
     "mpfr"
     "mpfshell"
@@ -14307,6 +14401,7 @@
     "mrustc-bootstrap"
     "mrustc-minicargo"
     "ms-sys"
+    "ms-teams-cli"
     "msat"
     "msbuild"
     "msbuild-structured-log-viewer"
@@ -14440,6 +14535,7 @@
     "musicpresence"
     "musicus"
     "musikcube"
+    "musivault"
     "musl"
     "musl-fts"
     "musl-obstack"
@@ -14552,6 +14648,7 @@
     "nanoarrow"
     "nanobench"
     "nanoboyadvance"
+    "nanoda-lib"
     "nanodbc"
     "nanoemoji"
     "nanoflann"
@@ -14576,6 +14673,7 @@
     "naproche"
     "naps2"
     "nar-serve"
+    "narchive"
     "narrowlink"
     "narsil"
     "nas"
@@ -14722,6 +14820,7 @@
     "nest-cli"
     "nest-mpi"
     "nesting"
+    "nestopia"
     "nestopia-ue"
     "net-cpp"
     "net-news-wire"
@@ -14801,6 +14900,7 @@
     "netsurf-buildsystem"
     "nettee"
     "nettle"
+    "nettle_3"
     "nettle_4"
     "nettools"
     "netwatch"
@@ -14871,8 +14971,6 @@
     "nexuiz"
     "nexus"
     "nexusd"
-    "nexusmods-app"
-    "nexusmods-app-unfree"
     "nezha"
     "nezha-agent"
     "nezha-theme-admin"
@@ -14923,6 +15021,7 @@
     "nifticlib"
     "niftyreg"
     "niftyseg"
+    "nightcap"
     "nightdiamond-cursors"
     "nightlight"
     "nih-plug"
@@ -14953,6 +15052,7 @@
     "ninjavis"
     "ninka"
     "ninvaders"
+    "nip4"
     "nipap"
     "nipap-cli"
     "nipap-www"
@@ -15074,6 +15174,7 @@
     "nixos-anywhere"
     "nixos-bgrt-plymouth"
     "nixos-build-vms"
+    "nixos-channelstatus"
     "nixos-container"
     "nixos-enter"
     "nixos-facter"
@@ -15127,6 +15228,7 @@
     "nmh"
     "nmon"
     "nmrpflash"
+    "nmrs-gui"
     "nms"
     "nmstate"
     "nmtrust"
@@ -15172,6 +15274,7 @@
     "nodepy-runtime"
     "nodezator"
     "nodtool"
+    "nogon"
     "nohang"
     "noice"
     "noip"
@@ -15194,12 +15297,14 @@
     "nominatim"
     "nominatim-ui"
     "nomino"
+    "nomm"
     "nomnatong"
     "nomore403"
     "non"
     "nono"
     "noogle-search"
     "nootka"
+    "nordend"
     "nordic"
     "nordpass"
     "nordvpn"
@@ -15272,6 +15377,7 @@
     "novelwriter"
     "novnc"
     "novops"
+    "novywave"
     "noweb"
     "nowplaying-cli"
     "nox"
@@ -15326,6 +15432,7 @@
     "nsq"
     "nss"
     "nssTools"
+    "nss_3_133"
     "nss_esr"
     "nss_latest"
     "nss_ldap"
@@ -15337,7 +15444,6 @@
     "nsxiv"
     "nsync"
     "nsz"
-    "ntbtls"
     "ntdswolf"
     "ntfs2btrfs"
     "ntfs3g"
@@ -15448,6 +15554,7 @@
     "nvrh"
     "nvrs"
     "nvs"
+    "nvtop"
     "nvx"
     "nwchem"
     "nwdiag"
@@ -15509,7 +15616,6 @@
     "obelisk"
     "oberon-risc-emu"
     "obex_data_server"
-    "obexd"
     "obexftp"
     "obfs4"
     "obitools3"
@@ -15525,11 +15631,13 @@
     "obs-cmd"
     "obs-do"
     "obs-studio"
+    "obs-studio-plugin-set"
     "obscura"
     "obsidian"
     "obsidian-export"
     "obsidian-headless"
     "obuild"
+    "oc"
     "ocaml"
     "ocaml-crunch"
     "ocaml-pds"
@@ -15550,6 +15658,7 @@
     "ocamlformat_0_27_0"
     "ocamlformat_0_28_1"
     "ocamlformat_0_29_0"
+    "ocamlformat_0_30_0"
     "oceanic-theme"
     "ocelot"
     "ocelot-desktop"
@@ -15559,7 +15668,6 @@
     "oci-seccomp-bpf-hook"
     "oci2git"
     "ocinferno"
-    "ocis_5-bin"
     "ockam"
     "ocl-icd"
     "oclgrind"
@@ -15579,6 +15687,7 @@
     "ocsigen-i18n"
     "ocsinventory-agent"
     "ocsp-server"
+    "octa-sine"
     "octave"
     "octaveFull"
     "octo-sts"
@@ -15599,6 +15708,7 @@
     "oddsprout"
     "ode"
     "odhcp6c"
+    "odhcpd"
     "odiff"
     "odig"
     "odin"
@@ -15661,7 +15771,6 @@
     "oldsindhi"
     "oldstandard"
     "oletools"
-    "olivetin"
     "olivetin-3k"
     "ollama"
     "ollama-cpu"
@@ -15692,6 +15801,7 @@
     "omnom"
     "omorfi"
     "omp"
+    "ompl"
     "onagre"
     "onboard"
     "oncall"
@@ -15756,6 +15866,7 @@
     "opcua-commander"
     "open-adventure"
     "open-apple-macros"
+    "open-brush"
     "open-dyslexic"
     "open-ecard"
     "open-english-wordnet"
@@ -15769,6 +15880,7 @@
     "open-sans"
     "open-scq30"
     "open-stage-control-headless"
+    "open-suite"
     "open-terminal"
     "open-timeline-io"
     "open-vm-tools"
@@ -15819,6 +15931,7 @@
     "opencascade-occt"
     "opencascade-occt_7_6"
     "opencascade-occt_7_6_1"
+    "opencascade-occt_8"
     "opencbm"
     "opencc"
     "opence"
@@ -15901,6 +16014,8 @@
     "openjdk21_headless"
     "openjdk25"
     "openjdk25_headless"
+    "openjdk27"
+    "openjdk27_headless"
     "openjdk8"
     "openjdk8-bootstrap"
     "openjdk8_headless"
@@ -15909,6 +16024,7 @@
     "openjfx17"
     "openjfx21"
     "openjfx25"
+    "openjfx27"
     "openjk"
     "openjpeg"
     "openjph"
@@ -15927,6 +16043,9 @@
     "openmoji-black"
     "openmoji-color"
     "openmolcas"
+    "openmono"
+    "openmono-kinky"
+    "openmono-nerd"
     "openmotor"
     "openmpCheckPhaseHook"
     "openmpi"
@@ -15964,6 +16083,7 @@
     "openrgb"
     "openrgb-plugin-effects"
     "openrgb-plugin-hardwaresync"
+    "openrgb-plugin-visualmap"
     "openrgb-with-all-plugins"
     "openring"
     "openrisk"
@@ -16027,8 +16147,6 @@
     "openssl"
     "openssl_3_5"
     "openssl_4_1"
-    "openssl_legacy"
-    "openssl_oqs"
     "openstack-rs"
     "openstackclient"
     "openstackclient-full"
@@ -16116,9 +16234,11 @@
     "opshin"
     "optar"
     "optee-client"
+    "optee-test"
     "opteeAllwinnerA64"
     "opteeQemuAarch64"
     "opteeQemuArm"
+    "opteeQemuRiscv64"
     "opteeRockchipRK3399"
     "opteeRockchipRK3588"
     "optifine"
@@ -16134,7 +16254,6 @@
     "opusfile"
     "opustags"
     "oq"
-    "oqs-provider"
     "or-tools"
     "or1k-newlib"
     "oracle-instantclient"
@@ -16242,7 +16361,6 @@
     "oterm"
     "otf2"
     "otf2bdf"
-    "otfcc"
     "otp-migration-tool"
     "otpauth"
     "otpclient"
@@ -16296,6 +16414,7 @@
     "owocr"
     "owofetch"
     "ox"
+    "oxcaml"
     "oxdraw"
     "oxefmsynth"
     "oxfmt"
@@ -16303,10 +16422,12 @@
     "oxide-rs"
     "oxidezap"
     "oxidized"
+    "oxidized-exporter"
     "oxigraph"
     "oxipng"
     "oxker"
     "oxlint"
+    "oxmgr"
     "oxtools"
     "oxvg"
     "oxwm"
@@ -16444,6 +16565,7 @@
     "papeer"
     "paper-age"
     "paper-clip"
+    "paper-desktop"
     "paper-icon-theme"
     "paper-mono"
     "paperjam"
@@ -16523,6 +16645,7 @@
     "partimage"
     "partio"
     "paru"
+    "parula"
     "pasco"
     "paseo"
     "paseo-desktop"
@@ -16733,6 +16856,7 @@
     "percona-toolkit"
     "percona-xtrabackup"
     "percona-xtrabackup_8_4"
+    "percona-xtrabackup_9_7"
     "perf"
     "perf-tools"
     "perf_data_converter"
@@ -16981,6 +17105,7 @@
     "pingu"
     "pingus"
     "pinit"
+    "pinkindexer"
     "pinless"
     "pinnacle"
     "pinniped"
@@ -17015,7 +17140,6 @@
     "pipeweaver"
     "pipewire"
     "pipewire-control-center"
-    "pipework"
     "pipeworld"
     "pipeworld-wrapped"
     "piping-server-rust"
@@ -17023,6 +17147,7 @@
     "pipreqs"
     "pipx"
     "pirate-get"
+    "pirate-radio-launcher"
     "piscope"
     "piskel"
     "pistol"
@@ -17090,19 +17215,22 @@
     "plakar-plugin-smb"
     "plakar-plugin-sqlite"
     "plakativ"
+    "plamo-translate"
     "plan-exporter"
     "plan9port"
     "plan9port-wayland"
     "planarity"
+    "planetblupi"
+    "plangothic"
     "planify"
     "plank"
     "plann"
     "planner"
     "plantuml"
-    "plantuml-c4"
     "plantuml-server"
     "planus"
     "plasma-applet-commandoutput"
+    "plasma-applet-qalculate"
     "plasma-hud"
     "plasma-overdose-kde-theme"
     "plasma-panel-colorizer"
@@ -17131,6 +17259,7 @@
     "playball"
     "playdate-sdk"
     "playerctl"
+    "playit"
     "playonlinux"
     "playwright"
     "playwright-driver"
@@ -17229,9 +17358,11 @@
     "pnpm_10_29_2"
     "pnpm_10_34_0"
     "pnpm_11"
+    "pnpm_11_27_0"
     "pnpm_12"
     "pnut"
     "po4a"
+    "pob-redux"
     "pocket-casts"
     "pocket-id"
     "pocket-tts"
@@ -17276,6 +17407,8 @@
     "polarity"
     "polenum"
     "policycoreutils"
+    "policyserv"
+    "policyserv-setup-bot"
     "poliedros"
     "polkadot"
     "polkit"
@@ -17305,7 +17438,6 @@
     "pommed_light"
     "pomo"
     "pomodoro"
-    "pomodoro-gtk"
     "pomsky"
     "pond"
     "pong3d"
@@ -17532,6 +17664,7 @@
     "procmail"
     "procodile"
     "procps"
+    "procps-ng"
     "procs"
     "procyon"
     "prodigal"
@@ -17617,6 +17750,7 @@
     "prometheus-mysqld-exporter"
     "prometheus-nats-exporter"
     "prometheus-nextcloud-exporter"
+    "prometheus-nftables-exporter"
     "prometheus-nginx-exporter"
     "prometheus-nginxlog-exporter"
     "prometheus-node-cert-exporter"
@@ -17624,6 +17758,7 @@
     "prometheus-nut-exporter"
     "prometheus-nvidia-gpu-exporter"
     "prometheus-opnsense-exporter"
+    "prometheus-paperless-exporter"
     "prometheus-pgbouncer-exporter"
     "prometheus-php-fpm-exporter"
     "prometheus-pihole-exporter"
@@ -17672,6 +17807,7 @@
     "promscale"
     "prooftree"
     "proot"
+    "properdocs"
     "properties-cpp"
     "prose"
     "proselint"
@@ -17682,6 +17818,7 @@
     "proteus"
     "proto"
     "proto-contrib"
+    "protoback"
     "protobuf"
     "protobuf-language-server"
     "protobuf-matchers"
@@ -17696,6 +17833,7 @@
     "protobuf_34"
     "protobuf_35"
     "protobuf_36"
+    "protobuf_37"
     "protobufc"
     "protoc-gen-connect-go"
     "protoc-gen-dart"
@@ -17797,6 +17935,7 @@
     "ps2eps"
     "ps2patchelf"
     "ps3-disc-dumper"
+    "ps3dec"
     "ps3iso-utils"
     "ps3netsrv"
     "ps_mem"
@@ -17893,11 +18032,13 @@
     "pureref"
     "purescm"
     "purescript"
+    "purple-ssh"
     "purpur"
     "pushup"
     "putter"
     "putty"
     "putzen"
+    "puyotools"
     "pv"
     "pv-migrate"
     "pve-tool"
@@ -18032,6 +18173,7 @@
     "qMasterPassword-wayland"
     "qadwaitadecorations"
     "qadwaitadecorations-qt6"
+    "qaic"
     "qalculate-gtk"
     "qalculate-qt"
     "qarte"
@@ -18050,6 +18192,7 @@
     "qbootctl"
     "qbs"
     "qc"
+    "qca-swiss-army-knife"
     "qcad"
     "qcal"
     "qcard"
@@ -18151,6 +18294,7 @@
     "qpwgraph"
     "qq"
     "qqmusic"
+    "qqsp"
     "qqwing"
     "qr-backup"
     "qradiolink"
@@ -18168,6 +18312,8 @@
     "qrupdate"
     "qsampler"
     "qscreenshot"
+    "qsp"
+    "qsp-legacy"
     "qspeakers"
     "qsreplace"
     "qsstv"
@@ -18422,9 +18568,11 @@
     "ratpoison"
     "ratslap"
     "ratspeak"
+    "ratspeak-core"
     "ratt"
     "rattler-build"
     "ratty"
+    "ratune"
     "rauc"
     "raul"
     "rauthy"
@@ -18438,6 +18586,7 @@
     "raxml-mpi"
     "rayburst"
     "raycast"
+    "rayfish"
     "rayforge"
     "raygui"
     "raylib"
@@ -18471,7 +18620,6 @@
     "rdap"
     "rdbtools"
     "rdedup"
-    "rdesktop"
     "rdfind"
     "rdiff-backup"
     "rdkafka"
@@ -18517,8 +18665,8 @@
     "realcugan-ncnn-vulkan"
     "realesrgan-ncnn-vulkan"
     "realm"
-    "realm-studio"
     "realmd"
+    "realrtcw"
     "realvnc-vnc-viewer"
     "reap"
     "reaper"
@@ -18532,6 +18680,7 @@
     "reaverwps-t6x"
     "rebar"
     "rebar3"
+    "rebelle"
     "rebels-in-the-sky"
     "rebuilderd"
     "recaf-launcher"
@@ -18543,6 +18692,8 @@
     "recoll-kio"
     "recoll-krunner"
     "recoll-nox"
+    "recomplauncher"
+    "recomplauncher-unwrapped"
     "recon"
     "recon-ng"
     "recordbox"
@@ -18593,11 +18744,11 @@
     "redstore"
     "redu"
     "redumper"
+    "redumper-gui"
     "redux"
     "redwax-tool"
     "reef"
     "reevr"
-    "refind"
     "refine"
     "refinery-cli"
     "reflection"
@@ -18771,6 +18922,7 @@
     "revup"
     "rewaita"
     "rewatch"
+    "rewindvm"
     "rewritefs"
     "rewrk"
     "rex"
@@ -18797,6 +18949,7 @@
     "rhttp"
     "rhuffle"
     "rhvoice"
+    "rhythia"
     "rhythmbox"
     "rich-cli"
     "richgo"
@@ -18818,6 +18971,7 @@
     "rig"
     "rigel-engine"
     "rigsofrods-bin"
+    "rill"
     "rime-cli"
     "rime-data"
     "rime-ice"
@@ -18864,7 +19018,6 @@
     "rita"
     "rivalcfg"
     "river"
-    "river-bedload"
     "river-bnf"
     "river-bsp-layout"
     "river-channel"
@@ -18882,7 +19035,6 @@
     "rkdeveloptool-pine64"
     "rke"
     "rke2"
-    "rke2_1_34"
     "rke2_1_35"
     "rke2_1_36"
     "rke2_1_37"
@@ -18932,7 +19084,6 @@
     "rnr"
     "rns"
     "rns-proxy"
-    "rnsapi"
     "rnv"
     "rnxcmp"
     "roadrunner"
@@ -18943,6 +19094,7 @@
     "robo3t"
     "robodoc"
     "robotfindskitten"
+    "robotframework-robocop"
     "robotframework-tidy"
     "roboto"
     "roboto-flex"
@@ -18998,6 +19150,7 @@
     "rofi-vpn"
     "rofimoji"
     "rogcat"
+    "rogitproxy"
     "rogue"
     "rojo"
     "rolespec"
@@ -19023,6 +19176,7 @@
     "rops"
     "rosa"
     "rosa-backdoor-detector"
+    "rosbag-resurrector"
     "rose-pine-cursor"
     "rose-pine-hyprcursor"
     "rose-pine-icon-theme"
@@ -19099,6 +19253,7 @@
     "rsbep"
     "rsbkb"
     "rsclock"
+    "rscue"
     "rscw"
     "rset"
     "rsgain"
@@ -19173,10 +19328,12 @@
     "rttr"
     "rtz"
     "ruapu"
+    "rubash"
     "rubber"
     "rubberband"
     "rubik"
     "rubiks"
+    "rublk"
     "rubocop"
     "ruby"
     "ruby-lsp"
@@ -19216,6 +19373,7 @@
     "runn"
     "runningx"
     "runpodctl"
+    "runs-on-cli"
     "runtimeShellPackage"
     "runzip"
     "ruplacer"
@@ -19285,6 +19443,7 @@
     "rusty-path-of-building"
     "rusty-psn"
     "rusty-psn-gui"
+    "rusty-teams"
     "rustycli"
     "rustypaste"
     "rustypaste-cli"
@@ -19307,6 +19466,7 @@
     "rxvt-unicode-emoji"
     "rxvt-unicode-unwrapped"
     "rxvt-unicode-unwrapped-emoji"
+    "ryelang"
     "rygel"
     "rymdport"
     "ryokucha"
@@ -19350,6 +19510,9 @@
     "saber"
     "sabiql"
     "sable"
+    "sable-desktop"
+    "sable-next"
+    "sable-next-unwrapped"
     "sable-unwrapped"
     "sabnzbd"
     "sacad"
@@ -19484,12 +19647,15 @@
     "sbomnix"
     "sbs"
     "sbsigntool"
+    "sbstck-dl"
     "sbt"
     "sbt-extras"
     "sbt-with-scala-native"
     "sby"
     "sc"
     "sc-controller"
+    "sc-controller_0"
+    "sc-controller_1"
     "sc-im"
     "sc2-headless"
     "sc2-smurf-detector"
@@ -19584,6 +19750,7 @@
     "scooter"
     "scope-lite"
     "scope-tui"
+    "scopebuddy"
     "scopehal-apps"
     "scorched3d"
     "scorecard"
@@ -19645,9 +19812,11 @@
     "sddm-astronaut"
     "sddm-chili-theme"
     "sddm-sugar-dark"
+    "sdformat"
     "sdformatlinux"
     "sdkmanager"
     "sdl-jstest"
+    "sdl-kitchensink"
     "sdl12-compat"
     "sdl2-compat"
     "sdl3"
@@ -19688,8 +19857,12 @@
     "seatd"
     "seaview"
     "seaweedfs"
+    "seaweedfs-vector"
+    "seaweedfs-volume"
+    "seaweedfs-worker"
     "sec"
     "seccure"
+    "secilc"
     "seclists"
     "seconlay"
     "secp256k1"
@@ -19764,7 +19937,6 @@
     "seqdiag"
     "seqkit"
     "seqtk"
-    "sequeler"
     "sequelpro"
     "sequential"
     "sequin"
@@ -19784,12 +19956,12 @@
     "serial-studio"
     "serialdv"
     "serie"
+    "seriesoftubes"
     "serigy"
     "serious-sam-classic"
     "serious-sam-classic-vulkan"
     "serpent"
     "serpl"
-    "servarr-ffmpeg"
     "serve"
     "serve-d"
     "server-box"
@@ -19951,6 +20123,7 @@
     "shoko"
     "shoko-webui"
     "shopify-cli"
+    "shopify-spy"
     "shopify-themekit"
     "shopware-cli"
     "shore"
@@ -19981,6 +20154,7 @@
     "shtris"
     "shuffledns"
     "shunit2"
+    "shurectl"
     "shutter"
     "sic"
     "sic-image-cli"
@@ -20061,7 +20235,6 @@
     "simple-revision-control"
     "simple-scan"
     "simple-tpm-pk11"
-    "simple64-netplay-server"
     "simpleBluez"
     "simpleBuildTool"
     "simpleDBus"
@@ -20107,6 +20280,7 @@
     "sirit"
     "sirius"
     "sirula"
+    "sis"
     "sish"
     "sispmctl"
     "sit"
@@ -20230,8 +20404,6 @@
     "smartgit"
     "smartmontools"
     "smartsynchronize"
-    "smarty3"
-    "smarty3-i18n"
     "smassh"
     "smatch"
     "smb1r"
@@ -20395,6 +20567,7 @@
     "sof-tools"
     "sofa"
     "sofia_sip"
+    "sofka"
     "soft-serve"
     "softether"
     "softflowd"
@@ -20424,6 +20597,7 @@
     "solc-select"
     "solfege"
     "solicurses"
+    "solidcraft"
     "solidtime-desktop"
     "solitaire-tui"
     "sollya"
@@ -20453,6 +20627,7 @@
     "sonivox"
     "sonobuoy"
     "sonobus"
+    "sonora"
     "sonoscli"
     "sonota"
     "sony-dump"
@@ -20666,6 +20841,7 @@
     "spooftooph"
     "spooles"
     "spoolman"
+    "spork"
     "sportstracker"
     "spot"
     "spotatui"
@@ -20842,6 +21018,7 @@
     "ssss"
     "sstorytime"
     "sstp"
+    "ssuika"
     "ssw"
     "st"
     "st-snazzy"
@@ -20851,6 +21028,7 @@
     "stable-diffusion-cpp-cuda"
     "stable-diffusion-cpp-rocm"
     "stable-diffusion-cpp-vulkan"
+    "stac-valid"
     "stac-validator"
     "stack"
     "stack2nix"
@@ -20860,7 +21038,6 @@
     "stacks"
     "stacktile"
     "stackwhere"
-    "stacs"
     "stag"
     "stagit"
     "stakk"
@@ -20968,6 +21145,7 @@
     "stellarsolver"
     "stelliberty"
     "stenc"
+    "stencila"
     "step-agent"
     "step-ca"
     "step-cli"
@@ -21010,7 +21188,6 @@
     "stone"
     "stone-kingdoms"
     "stone-phaser"
-    "stoolap"
     "stopmotion"
     "storcli"
     "storcli2"
@@ -21028,6 +21205,7 @@
     "strace"
     "strace-analyzer"
     "strace-tui"
+    "strata-cli"
     "stratis-cli"
     "stratisd"
     "stratovirt"
@@ -21141,6 +21319,7 @@
     "suil"
     "suitesparse"
     "suitesparse-graphblas"
+    "suitesparse-lagraph"
     "summon"
     "summoning-pixel-dungeon"
     "sumo"
@@ -21317,6 +21496,7 @@
     "swift-corelibs-libdispatch"
     "swift-format"
     "swift-quit"
+    "swift-toolchain"
     "swiftbar"
     "swiftclient"
     "swiftdefaultapps"
@@ -21400,6 +21580,8 @@
     "syntex"
     "synthesia"
     "synthv1"
+    "sys3c"
+    "sys4lang"
     "sysbench"
     "syscall_limiter"
     "sysctl"
@@ -21418,6 +21600,7 @@
     "system-manager"
     "system-sendmail"
     "system-syzygy"
+    "system3-sdl2"
     "system76-firmware"
     "system76-keyboard-configurator"
     "system76-power"
@@ -21543,6 +21726,7 @@
     "tangara-cli"
     "tangara-companion"
     "tangerine"
+    "tangled-cli"
     "tango"
     "tango-cpp"
     "tango-database"
@@ -21560,7 +21744,6 @@
     "tapview"
     "tar2ext4"
     "taradino"
-    "taradino-shareware"
     "tarantool"
     "target-isns"
     "targetcli-fb"
@@ -21704,11 +21887,11 @@
     "teleprompter"
     "teler"
     "telescope"
-    "televido"
     "television"
     "tell-me-your-secrets"
     "teller"
     "tellico"
+    "temper-usb"
     "templ"
     "template-glib"
     "tempo"
@@ -21935,6 +22118,7 @@
     "tgt"
     "thanos"
     "thaw"
+    "thaw_2"
     "thc-hydra"
     "thc-ipv6"
     "thc-secure-delete"
@@ -21975,6 +22159,7 @@
     "thronectl"
     "throttled"
     "thruster"
+    "thtk"
     "thttpd"
     "thud"
     "thumbdrives"
@@ -22012,7 +22197,6 @@
     "tic-80"
     "ticcutils"
     "ticker"
-    "ticketbooth"
     "tickrs"
     "ticktick"
     "tidal"
@@ -22093,6 +22277,7 @@
     "tiny-wii-backup-manager"
     "tiny8086"
     "tinyalsa"
+    "tinyasr"
     "tinyauth"
     "tinycast"
     "tinycbor"
@@ -22108,6 +22293,7 @@
     "tinygltf"
     "tinygltf_2"
     "tinygo"
+    "tinylid"
     "tinymediamanager"
     "tinymembench"
     "tinymist"
@@ -22133,6 +22319,7 @@
     "tirith"
     "tiscamera"
     "titanion"
+    "titus"
     "tiv"
     "tivodecode"
     "tix"
@@ -22180,8 +22367,10 @@
     "tlsrpt-reporter"
     "tlsx"
     "tlwg"
+    "tmarkdown"
     "tmate"
     "tmate-ssh-server"
+    "tmath"
     "tmatrix"
     "tmaze"
     "tmc-cli"
@@ -22279,6 +22468,7 @@
     "tooling-language-server"
     "toolong"
     "toot"
+    "toothspin"
     "tootik"
     "top-git"
     "topcoat-cli"
@@ -22371,6 +22561,7 @@
     "traefik"
     "traefik-certs-dumper"
     "trafficserver"
+    "trafficserver10"
     "trailbase"
     "traitor"
     "trajan"
@@ -22647,6 +22838,7 @@
     "twelf"
     "twemoji-color-font"
     "twemoji-color-font-src"
+    "twenty"
     "twig-language-server"
     "twiggy"
     "twilight"
@@ -22678,6 +22870,7 @@
     "txtw"
     "ty"
     "tygo"
+    "tylax"
     "tym"
     "typ2docx"
     "typeinc"
@@ -22718,12 +22911,14 @@
     "u-root"
     "u-root-cmds"
     "u001-font"
+    "u2c"
     "u2ps"
     "u3-tool"
     "u9fs"
     "ua"
     "uabea"
     "uacme"
+    "uad-cli"
     "uade"
     "uair"
     "uammd"
@@ -22734,6 +22929,7 @@
     "ubertooth"
     "ubi_reader"
     "ubidump"
+    "uboot-pixel3a"
     "ubootA20OlinuxinoLime"
     "ubootA20OlinuxinoLime2EMMC"
     "ubootAmx335xEVM"
@@ -22933,6 +23129,7 @@
     "umockdev"
     "umoria"
     "umount"
+    "umoupen"
     "umpire"
     "umple"
     "umple-lsp"
@@ -23110,7 +23307,6 @@
     "upx"
     "uqm"
     "uqmi"
-    "uradvd"
     "urbackup-client"
     "urban-cli"
     "urbanterror"
@@ -23142,6 +23338,7 @@
     "usb-modeswitch"
     "usb-modeswitch-data"
     "usb-reset"
+    "usbeehive"
     "usbfluxd"
     "usbguard"
     "usbguard-notifier"
@@ -23600,6 +23797,7 @@
     "voxtype-hip"
     "voxtype-onnx"
     "voxtype-vulkan"
+    "voyager"
     "vp"
     "vpcs"
     "vpkedit"
@@ -23678,6 +23876,7 @@
     "vulkan-validation-layers"
     "vulkan-volk"
     "vulkanscenegraph"
+    "vulncheck"
     "vulnix"
     "vulnx"
     "vuls"
@@ -23743,6 +23942,7 @@
     "wander"
     "wanderer"
     "wandio"
+    "wang-fonts"
     "wangle"
     "wannier90"
     "wapiti"
@@ -23805,7 +24005,6 @@
     "watchlog"
     "watchman"
     "watchmate"
-    "watchyourlan"
     "waterfurnace_aurora"
     "watson"
     "watson-ruby"
@@ -24001,7 +24200,6 @@
     "which"
     "whichllm"
     "whipper"
-    "whisky"
     "whisp"
     "whisparr"
     "whisparr_2"
@@ -24028,6 +24226,7 @@
     "why3find"
     "wibo"
     "widelands"
+    "widelands-unwrapped"
     "wideriver"
     "widevine-cdm"
     "wifi-qr"
@@ -24037,10 +24236,13 @@
     "wiggle"
     "wiiload"
     "wiimms-iso-tools"
+    "wiiudownloader"
+    "wiiudownloader-unwrapped"
     "wiiuse"
     "wike"
     "wiki-go"
     "wiki-js"
+    "wiki-js_3"
     "wiki-tui"
     "wikicurses"
     "wikiman"
@@ -24079,7 +24281,6 @@
     "winetricks"
     "wingpanel-indicator-namarupa"
     "wings"
-    "wio"
     "wipe"
     "wipefreespace"
     "wipeout-rewrite"
@@ -24172,6 +24373,7 @@
     "wmfocus"
     "wmfs"
     "wmic-bin"
+    "wmiexec-pro"
     "wmii"
     "wml"
     "wmname"
@@ -24314,6 +24516,7 @@
     "wxedid"
     "wxformbuilder"
     "wxhexeditor"
+    "wxinspector"
     "wxmacmolplt"
     "wxmaxima"
     "wxsqlite3"
@@ -24352,6 +24555,7 @@
     "x42-avldrums"
     "x42-gmsynth"
     "x42-plugins"
+    "x86_energy_perf_policy"
     "x86info"
     "xa"
     "xacro"
@@ -24675,6 +24879,7 @@
     "xfwm4-themes"
     "xgalagapp"
     "xgamma"
+    "xgandalf"
     "xgboost"
     "xgboostWithCuda"
     "xgc"
@@ -24695,7 +24900,6 @@
     "xinput-calibrator"
     "xinput_calibrator"
     "xiphos"
-    "xits-math"
     "xiu"
     "xivlauncher"
     "xjadeo"
@@ -24912,6 +25116,9 @@
     "xstow"
     "xsubfind3r"
     "xsuspender"
+    "xsys35c"
+    "xsystem35-sdl2"
+    "xsystem4"
     "xtb"
     "xteddy"
     "xtensor"
@@ -24956,7 +25163,6 @@
     "xxd"
     "xxdiff"
     "xxdiff-tip"
-    "xxe-pe"
     "xxh"
     "xxhash"
     "xxkb"
@@ -25021,6 +25227,7 @@
     "yara"
     "yara-x"
     "yaralyzer"
+    "yardstick"
     "yarg"
     "yargen"
     "yarn"
@@ -25114,6 +25321,7 @@
     "your_spotify"
     "yourkit-java"
     "youtrack"
+    "youtrack-cli"
     "youtube-music"
     "youtube-tui"
     "youtube-viewer"
@@ -25201,7 +25409,6 @@
     "zbar"
     "zbctl"
     "zbus-xmlgen"
-    "zcash"
     "zcfan"
     "zchaff"
     "zchunk"
@@ -25257,6 +25464,7 @@
     "zeroc-ice"
     "zeroc-ice-cpp11"
     "zeroclaw"
+    "zerocool-font"
     "zerofree"
     "zerofs"
     "zeromq"
@@ -25295,7 +25503,6 @@
     "zig_0_17"
     "zigbee2mqtt"
     "zigbee2mqtt_2"
-    "zigdoc"
     "zigfetch"
     "ziggity"
     "zigimports"
@@ -25324,6 +25531,7 @@
     "zita-alsa-pcmi"
     "zita-at1"
     "zita-convolver"
+    "zita-lv2"
     "zita-njbridge"
     "zita-resampler"
     "zitadel"
@@ -25358,6 +25566,7 @@
     "zmusic"
     "zmx"
     "zn_poly"
+    "znake"
     "znapzend"
     "znc"
     "zod"
@@ -25485,8 +25694,8 @@
     "zzuf"
     "zzz"
   ];
-  nixpkgsNarHash = "sha256-hA8INxMd+giPwT6x5/5SkVBni0l8OQlJElbCh8DBCoY=";
-  nixpkgsRev = "241cd67558657c82a46e72b6129006f45e3d8517";
+  nixpkgsNarHash = "sha256-GJDJR4iFRfjwlQmXew0PqmIPaFUQ0KwEUa0pWqCsxII=";
+  nixpkgsRev = "b441412ea1dbe70367c854561a1004f814b74d01";
   pnames = {
     AMB-plugins = "amb-plugins";
     ArchiSteamFarm = "archisteamfarm";
@@ -25595,7 +25804,6 @@
     allegro5 = "allegro";
     alloy = "alloy5";
     alsa-lib-with-plugins = "alsa-lib";
-    alttpr-opentracker = "opentracker";
     amarena-theme = "gtk-theme-framework";
     amethyst-mod-manager-unfree = "amethyst-mod-manager";
     ammonite_2_12 = "ammonite";
@@ -25627,9 +25835,9 @@
     apacheHttpd = "apache-httpd";
     apacheHttpd_2_4 = "apache-httpd";
     apacheKafka = "apache-kafka";
-    apacheKafka_4_1 = "apache-kafka";
     apacheKafka_4_2 = "apache-kafka";
     apacheKafka_4_3 = "apache-kafka";
+    apacheKafka_4_4 = "apache-kafka";
     apeClex = "ape-clex";
     apngasm_2 = "apngasm";
     apparmor-teardown = "apparmor-init";
@@ -25709,8 +25917,10 @@
     b43FirmwareCutter = "b43-fwcutter";
     b43Firmware_5_1_138 = "b43-firmware";
     b43Firmware_6_30_163_46 = "b43-firmware";
+    backblaze-b2 = "b2";
     backintime = "backintime-qt";
     backward-cpp = "backward";
+    bai-jamjuree-font = "bai-jamjuree";
     bakoma_ttf = "bakoma-ttf";
     banking = "saldo";
     barbicanclient = "python-barbicanclient";
@@ -25777,17 +25987,15 @@
     boogie = "Boogie";
     boost178 = "boost";
     boost179 = "boost";
-    boost180 = "boost";
     boost181 = "boost";
-    boost182 = "boost";
     boost183 = "boost";
     boost186 = "boost";
     boost187 = "boost";
     boost188 = "boost";
-    boost189 = "boost";
     boost190 = "boost";
     boost191 = "boost";
     boost192 = "boost";
+    boost193 = "boost";
     botan3 = "botan";
     botanEsdm = "botan";
     box2d_2 = "box2d";
@@ -25823,6 +26031,7 @@
     cabal2nix-unwrapped = "cabal2nix";
     cacert = "nss-cacert";
     cadical_2 = "cadical";
+    caelestia-cli = "caelestia";
     caf = "actor-framework";
     caido = "caido-desktop";
     cairo-lang = "cairo";
@@ -25845,6 +26054,8 @@
     cargo-pgrx_0_18_0 = "cargo-pgrx";
     cargo-pgrx_0_19_0 = "cargo-pgrx";
     cargo-pgrx_0_19_1 = "cargo-pgrx";
+    cargo-pgrx_0_19_4 = "cargo-pgrx";
+    cargo-pgrx_0_20_1 = "cargo-pgrx";
     cargo-tauri = "tauri";
     cassandra_4 = "cassandra";
     catch2_3 = "catch2";
@@ -25939,6 +26150,7 @@
     connmanMinimal = "connman";
     constructium = "open-relay-constructium";
     construoBase = "construo";
+    coolercontrol-gui = "coolercontrol";
     copilot-language-server-fhs = "copilot-language-server";
     copyDesktopItems = "copy-desktop-items-hook";
     copyPkgconfigItems = "copy-pkg-config-items-hook";
@@ -25980,8 +26192,6 @@
     crypto-org-wallet = "chain-desktop-wallet";
     cryptodev = "cryptodev-linux";
     cryptopp = "crypto++";
-    crystal_1_14 = "crystal";
-    crystal_1_15 = "crystal";
     crystal_1_16 = "crystal";
     crystal_1_17 = "crystal";
     crystal_1_18 = "crystal";
@@ -26098,6 +26308,7 @@
     dotnet-runtime_7 = "dotnet-runtime-wrapped";
     dotnet-runtime_8 = "dotnet-runtime-wrapped";
     dotnet-runtime_9 = "dotnet-runtime-wrapped";
+    dotnet-sdk = "dotnet-sdk-wrapped";
     dotnet-sdk_10 = "dotnet-sdk-wrapped";
     dotnet-sdk_11 = "dotnet-sdk-wrapped";
     dotnet-sdk_6 = "dotnet-sdk-wrapped";
@@ -26141,7 +26352,7 @@
     ecs-agent = "amazon-ecs-agent";
     edid-decode = "v4l-utils";
     edopro = "edopro-application";
-    egg2nix = "chicken-egg2nix";
+    egg2nix = "chicken-5-egg2nix";
     eigen2 = "eigen";
     eigen_3_4_0 = "eigen";
     eigen_5 = "eigen";
@@ -26149,21 +26360,12 @@
     elasticmq-server-bin = "elasticmq-server";
     elasticsearch7 = "elasticsearch";
     electron-bin = "electron";
-    electron-chromedriver_39 = "electron-chromedriver";
-    electron-chromedriver_40 = "electron-chromedriver";
     electron-chromedriver_41 = "electron-chromedriver";
-    electron-chromedriver_42 = "electron-chromedriver";
     electron-chromedriver_43 = "electron-chromedriver";
     electron-chromedriver_44 = "electron-chromedriver";
     electron-chromedriver_45 = "electron-chromedriver";
-    electron_39 = "electron";
-    electron_39-bin = "electron";
-    electron_40 = "electron";
-    electron_40-bin = "electron";
     electron_41 = "electron";
     electron_41-bin = "electron";
-    electron_42 = "electron";
-    electron_42-bin = "electron";
     electron_43 = "electron";
     electron_43-bin = "electron";
     electron_44 = "electron";
@@ -26173,7 +26375,6 @@
     element-web-unwrapped = "element-web";
     elf-header-real = "elf-header";
     elixir_1_18 = "elixir";
-    elixir_1_19 = "elixir";
     emacs-gtk = "emacs-gtk3";
     emacs-macport = "emacs-mac-macport";
     emacs30-macport = "emacs-mac-macport";
@@ -26401,6 +26602,8 @@
     frostwire-bin = "frostwire";
     fscrypt-experimental = "fscrypt";
     fsuae-launcher = "fs-uae-launcher";
+    fteqcc = "fteqw";
+    fteqw-dedicated = "fteqw";
     funambol = "funambol-client-cpp";
     fuse2fs = "e2fsprogs";
     fuse3 = "fuse";
@@ -26415,9 +26618,8 @@
     gamt = "amtterm";
     gap-full = "gap";
     gap-minimal = "gap";
-    garage_1 = "garage";
-    garage_1_x = "garage";
     garage_2 = "garage";
+    garage_3 = "garage";
     gaucheBootstrap = "gauche-bootstrap";
     gauge = "gauge-wrapped";
     gauge-unwrapped = "gauge";
@@ -26502,6 +26704,7 @@
     gmp = "gmp-with-cxx";
     gmp6 = "gmp-with-cxx";
     gmpxx = "gmp-with-cxx";
+    gnome-pomodoro = "focustimer";
     gnome-settings-daemon48 = "gnome-settings-daemon";
     gnome-solanum = "solanum";
     gnome-tecla = "tecla";
@@ -26510,8 +26713,8 @@
     gnumake42 = "gnumake";
     gnupatch = "patch";
     gnupg1 = "gnupg1compat";
-    gnupg24 = "gnupg";
     gnupgMinimal = "gnupg";
+    gnupg_25_experimental = "gnupg";
     gnuplot_aquaterm = "gnuplot";
     gnuplot_qt = "gnuplot";
     gnupth = "pth";
@@ -26545,6 +26748,9 @@
     godot_4_7 = "godot";
     godot_4_7-export-templates-bin = "godot-export-templates-bin";
     godot_4_7-mono = "godot-mono-wrapper";
+    godot_4_8 = "godot";
+    godot_4_8-export-templates-bin = "godot-export-templates-bin";
+    godot_4_8-mono = "godot-mono-wrapper";
     gogUnpackHook = "gog-unpack-hook";
     gogetdoc = "gogetdoc-unstable";
     golden-cheetah-bin = "golden-cheetah";
@@ -26580,6 +26786,7 @@
     grav_2 = "grav";
     graylog-6_0 = "graylog_6.0";
     graylog-6_1 = "graylog_6.1";
+    groff-full = "groff";
     gromacsCudaMpi = "gromacs";
     gromacsDouble = "gromacs";
     gromacsDoubleMpi = "gromacs";
@@ -26647,7 +26854,6 @@
     hdf4 = "hdf";
     hdf5 = "hdf5-cpp";
     hdf5-fortran = "hdf5-cpp-fortran";
-    hdf5_2 = "hdf5-cpp";
     heartbeat7 = "heartbeat";
     heatclient = "python-heatclient";
     heimdall-gui = "heimdall";
@@ -26657,6 +26863,7 @@
     heretic = "heretic-llm";
     hermitcli = "hermit";
     hexdump = "util-linux-minimal";
+    hister = "nogon";
     home-assistant = "homeassistant";
     home-assistant-cli = "homeassistant-cli";
     host = "bind";
@@ -26673,6 +26880,7 @@
     hyperscrypt-font = "hyperscrypt";
     hyprfreeze = "wl-freeze";
     i-dot-ming = "i.ming";
+    i-pi = "ipi";
     i3-easyfocus = "i3easyfocus";
     iaca_2_1 = "iaca";
     iaca_3_0 = "iaca";
@@ -26720,6 +26928,7 @@
     installAgentSkills = "install-agent-skills";
     installFonts = "install-fonts-hook";
     installShellFiles = "install-shell-files";
+    intel-media-driver-free = "intel-media-driver";
     intel2200BGFirmware = "ipw2200-firmware";
     iortcw_sp = "iortcw-sp";
     iosevka = "Iosevka";
@@ -26745,6 +26954,7 @@
     jabcode = "jabcode-library";
     jack-autoconnect = "jack_autoconnect";
     jackmix_jack1 = "jackmix";
+    jactionlint = "arbitre";
     jags = "JAGS";
     jalv-qt = "jalv";
     jamesdsp-pulse = "jamesdsp";
@@ -26762,6 +26972,8 @@
     jdk21_headless = "openjdk-headless";
     jdk25 = "openjdk";
     jdk25_headless = "openjdk-headless";
+    jdk27 = "openjdk";
+    jdk27_headless = "openjdk-headless";
     jdk8 = "openjdk";
     jdk8_headless = "openjdk-headless";
     jdk_headless = "openjdk-headless";
@@ -26783,6 +26995,7 @@
     jre17_minimal = "openjdk-minimal-jre";
     jre21_minimal = "openjdk-minimal-jre";
     jre25_minimal = "openjdk-minimal-jre";
+    jre27_minimal = "openjdk-minimal-jre";
     jre8 = "openjdk";
     jre8_headless = "openjdk-headless";
     jre_headless = "openjdk-headless";
@@ -26811,16 +27024,13 @@
     juno-theme = "juno";
     jupyter-all = "jupyter";
     jupyterlite = "jupyterlite-core";
-    k3s_1_34 = "k3s";
     k3s_1_35 = "k3s";
     k3s_1_36 = "k3s";
     k3s_1_37 = "k3s";
     kakoune-cr = "kakoune.cr";
     kanata-with-cmd = "kanata";
-    kanidmWithSecretProvisioning_1_10 = "kanidm-with-secret-provisioning";
     kanidmWithSecretProvisioning_1_11 = "kanidm-with-secret-provisioning";
     kanidmWithSecretProvisioning_1_12 = "kanidm-with-secret-provisioning";
-    kanidm_1_10 = "kanidm";
     kanidm_1_11 = "kanidm";
     kanidm_1_12 = "kanidm";
     kanit-font = "kanit";
@@ -26934,7 +27144,6 @@
     libXdmcp = "libxdmcp";
     libXext = "libxext";
     libXfixes = "libxfixes";
-    libXfont = "libxfont_1";
     libXfont2 = "libxfont_2";
     libXft = "libxft";
     libXi = "libxi";
@@ -26957,7 +27166,6 @@
     libappindicator = "libappindicator-gtk3";
     libargs = "args";
     libastyle = "astyle";
-    libbfd_2_38 = "libbfd";
     libblocksruntime = "blocksruntime";
     libbluray-full = "libbluray";
     libc = "glibc";
@@ -26997,8 +27205,8 @@
     libfx2 = "fx2";
     libgbm = "mesa-libgbm";
     libgcc = "gcc";
-    libgda5 = "libgda";
-    libgda6 = "libgda";
+    libghostty-vt-0_1 = "libghostty-vt";
+    libgit2_2 = "libgit2";
     libglut = "freeglut";
     libgpg-error-gen-posix-lock-obj = "libgpg-error";
     libgpiod_1 = "libgpiod";
@@ -27028,7 +27236,6 @@
     libnats-c = "libnats";
     libnghttp2 = "nghttp2";
     libnma-gtk4 = "libnma";
-    libopcodes_2_38 = "libopcodes";
     libosip = "libosip2";
     libossp_uuid = "libossp-uuid";
     libpeas2 = "libpeas";
@@ -27064,8 +27271,8 @@
     libreoffice-stable-unwrapped = "libreoffice";
     libreoffice-still = "libreoffice";
     libreoffice-unwrapped = "libreoffice";
-    libressl_4_2 = "libressl";
     libressl_4_3 = "libressl";
+    libressl_4_4 = "libressl";
     librest_1_0 = "librest";
     libsbsms_2_0_2 = "libsbsms";
     libsbsms_2_3_0 = "libsbsms";
@@ -27092,7 +27299,7 @@
     libv4l = "v4l-utils";
     libwpd_08 = "libwpd";
     libwpe-fdo = "wpebackend-fdo";
-    libxc_7 = "libxc";
+    libxc_6 = "libxc";
     libxcrypt-legacy = "libxcrypt";
     libxdg_basedir = "libxdg-basedir";
     libxfs = "xfsprogs";
@@ -27111,6 +27318,7 @@
     limbo = "turso";
     limesuiteWithGui = "limesuite";
     limine-full = "limine";
+    limine-install-ng = "limine-install";
     linalg = "lialg";
     lincity_ng = "lincity-ng";
     lingua-franca = "lfc";
@@ -27129,6 +27337,7 @@
     linux_6_18 = "linux";
     linux_6_6 = "linux";
     linux_7_3 = "linux";
+    linux_7_4 = "linux";
     linux_latest = "linux";
     linux_testing = "linux";
     linux_xanmod = "linux-xanmod";
@@ -27145,17 +27354,14 @@
     llama-cpp-sycl = "llama-cpp";
     llama-cpp-vulkan = "llama-cpp";
     llama-swap-minimal = "llama-swap";
-    lld_18 = "lld";
     lld_19 = "lld";
     lld_20 = "lld";
     lld_21 = "lld";
     lld_22 = "lld";
-    lldb_18 = "lldb";
     lldb_19 = "lldb";
     lldb_20 = "lldb";
     lldb_21 = "lldb";
     lldb_22 = "lldb";
-    llvm_18 = "llvm";
     llvm_19 = "llvm";
     llvm_20 = "llvm";
     llvm_21 = "llvm";
@@ -27169,6 +27375,8 @@
     logger = "util-linux";
     logiops_0_2_3 = "logiops";
     logitech-udev-rules = "solaar";
+    logseq = "logseq-og";
+    logseq_2 = "logseq";
     logstash7 = "logstash";
     logstash7-oss = "logstash-oss";
     losslesscut-bin = "losslesscut";
@@ -27395,6 +27603,7 @@
     netkittftp = "netkit-tftp";
     netmaker-full = "netmaker";
     netsurf-browser = "netsurf";
+    nettle_3 = "nettle";
     nettle_4 = "nettle";
     nettools = "net-tools";
     netwatch = "netwatch-tui";
@@ -27430,7 +27639,7 @@
     nix-index-unwrapped = "nix-index";
     nixStatic = "nix";
     nixfmt-rfc-style = "nixfmt";
-    nixos-rebuild = "nixos-rebuild-ng";
+    nixos-rebuild-ng = "nixos-rebuild";
     nixpkgs-lint-community = "nixpkgs-lint";
     nixpkgs-reviewFull = "nixpkgs-review";
     nlojet = "nlojet++";
@@ -27457,8 +27666,10 @@
     norwester-font = "norwester";
     noto-fonts-cjk-sans-static = "noto-fonts-cjk-sans";
     noto-fonts-cjk-serif-static = "noto-fonts-cjk-serif";
+    novywave = "novy-wave";
     npapi_sdk = "npapi-sdk";
     nssTools = "nss";
+    nss_3_133 = "nss";
     nss_esr = "nss";
     nss_latest = "nss";
     nss_pam_ldapd = "nss-pam-ldapd";
@@ -27493,6 +27704,7 @@
     ocamlformat_0_27_0 = "ocamlformat";
     ocamlformat_0_28_1 = "ocamlformat";
     ocamlformat_0_29_0 = "ocamlformat";
+    ocamlformat_0_30_0 = "ocamlformat";
     oceanic-theme = "gtk-theme-framework";
     ocr-a = "OCR-A";
     octaveFull = "octave";
@@ -27525,6 +27737,7 @@
     openblasCompat = "openblas";
     opencascade-occt_7_6 = "opencascade-occt";
     opencascade-occt_7_6_1 = "opencascade-occt";
+    opencascade-occt_8 = "opencascade-occt";
     openconnect_openssl = "openconnect";
     opencorsairlink = "OpenCorsairLink";
     opencv4 = "opencv";
@@ -27541,6 +27754,8 @@
     openjdk21_headless = "openjdk-headless";
     openjdk25 = "openjdk";
     openjdk25_headless = "openjdk-headless";
+    openjdk27 = "openjdk";
+    openjdk27_headless = "openjdk-headless";
     openjdk8 = "openjdk";
     openjdk8-bootstrap = "temurin-bin";
     openjdk8_headless = "openjdk-headless";
@@ -27549,6 +27764,7 @@
     openjfx17 = "openjfx-modular-sdk";
     openjfx21 = "openjfx-modular-sdk";
     openjfx25 = "openjfx-modular-sdk";
+    openjfx27 = "openjfx-modular-sdk";
     openmoji-black = "openmoji";
     openmoji-color = "openmoji";
     openmpCheckPhaseHook = "check-phase-thread-limit-hook";
@@ -27565,8 +27781,6 @@
     openssh_hpnWithKerberos = "openssh-with-hpn";
     openssl_3_5 = "openssl";
     openssl_4_1 = "openssl";
-    openssl_legacy = "openssl";
-    openssl_oqs = "openssl";
     openstackclient = "python-openstackclient";
     openstackclient-full = "python-openstackclient";
     opentabletdriver = "OpenTabletDriver";
@@ -27582,6 +27796,7 @@
     opteeAllwinnerA64 = "optee-os-sunxi";
     opteeQemuAarch64 = "optee-os-vexpress";
     opteeQemuArm = "optee-os-vexpress";
+    opteeQemuRiscv64 = "optee-os-virt";
     opteeRockchipRK3399 = "optee-os-rockchip";
     opteeRockchipRK3588 = "optee-os-rockchip";
     optiland = "optiland-python-env";
@@ -27639,6 +27854,7 @@
     percona-server_9_7 = "percona-server";
     percona-toolkit = "perl5.42.3-Percona-Toolkit-3.7.1-4";
     percona-xtrabackup_8_4 = "percona-xtrabackup";
+    percona-xtrabackup_9_7 = "percona-xtrabackup";
     perf = "perf-linux";
     perl5 = "perl";
     perlcritic = "Perl-Critic";
@@ -27686,6 +27902,7 @@
     pnpm_10_29_2 = "pnpm";
     pnpm_10_34_0 = "pnpm";
     pnpm_11 = "pnpm";
+    pnpm_11_27_0 = "pnpm";
     pnpm_12 = "pnpm";
     podofo0 = "podofo";
     podofo_0_10 = "podofo";
@@ -27716,7 +27933,9 @@
     postgresql_jdbc = "postgresql-jdbc";
     postgresql_jit = "postgresql-and-plugins";
     potreeconverter = "PotreeConverter";
-    ppsspp = "ppsspp-sdl";
+    ppsspp-qt = "ppsspp";
+    ppsspp-sdl = "ppsspp";
+    ppsspp-sdl-wayland = "ppsspp";
     pqc-scanner = "pqc-audit";
     precice-config-visualizer = "config-visualizer";
     premake4 = "premake";
@@ -27724,6 +27943,7 @@
     primusLib = "primus-lib";
     prisma = "prisma_7";
     prisma-engines = "prisma-engines_7";
+    procps-ng = "procps";
     projectm_3 = "projectm";
     prometheus-alertmanager = "alertmanager";
     prometheus-apcupsd-exporter = "apcupsd-exporter";
@@ -27811,6 +28031,7 @@
     protobuf_34 = "protobuf";
     protobuf_35 = "protobuf";
     protobuf_36 = "protobuf";
+    protobuf_37 = "protobuf";
     protobufc = "protobuf-c";
     proton-authenticator-bin = "proton-authenticator";
     protonvpn-gui = "proton-vpn";
@@ -27818,7 +28039,6 @@
     proverifWithGui = "proverif";
     pruneLibtoolFiles = "prune-libtool-files";
     ps = "procps";
-    ps2patchelf = "PS2PatchElf";
     psc-package = "psc-package-simple";
     pstreams = "PStreams";
     pulseaudioFull = "pulseaudio";
@@ -27862,10 +28082,10 @@
     qmplay2 = "qmplay2-qt6";
     qsvlite = "qsv";
     qtrvsim = "QtRVSim";
-    quake3arena = "quake3-ioquake3-0-unstable-2026-07-19";
-    quake3arena-hires = "quake3-ioquake3-0-unstable-2026-07-19";
-    quake3demo = "quake3-demo-ioquake3-0-unstable-2026-07-19";
-    quake3demo-hires = "quake3-demo-ioquake3-0-unstable-2026-07-19";
+    quake3arena = "quake3-ioquake3-0-unstable-2026-11-04";
+    quake3arena-hires = "quake3-ioquake3-0-unstable-2026-11-04";
+    quake3demo = "quake3-demo-ioquake3-0-unstable-2026-11-04";
+    quake3demo-hires = "quake3-demo-ioquake3-0-unstable-2026-11-04";
     quake3demodata = "quake3-demodata";
     quake3e = "Quake3e";
     quake3pointrelease = "quake3-pointrelease";
@@ -27918,7 +28138,6 @@
     rhodium-libre = "RhodiumLibre";
     riemann_c_client = "riemann-c-client";
     rkdeveloptool-pine64 = "rkdeveloptool";
-    rke2_1_34 = "rke2";
     rke2_1_35 = "rke2";
     rke2_1_36 = "rke2";
     rke2_1_37 = "rke2";
@@ -27967,6 +28186,7 @@
     rxvt-unicode-unwrapped-emoji = "rxvt-unicode";
     s3fs = "s3fs-fuse";
     sable = "sable-unwrapped";
+    sable-next = "sable-next-unwrapped";
     safety-cli = "safety";
     sageWithDoc = "sage";
     samba4 = "samba";
@@ -27987,6 +28207,8 @@
     sbcl_2_6_8 = "sbcl";
     sbcl_2_6_9 = "sbcl";
     sbt-with-scala-native = "sbt";
+    sc-controller_0 = "sc-controller";
+    sc-controller_1 = "sc-controller";
     scala_2_12 = "scala";
     scala_2_13 = "scala";
     scala_3 = "scala";
@@ -28039,7 +28261,6 @@
     sil = "Sil";
     silverbullet-cli = "silverbullet";
     simp_le = "simp_le-client";
-    simple64-netplay-server = "gopher64-netplay-server";
     simpleBluez = "simplebluez";
     simpleBuildTool = "sbt";
     simpleDBus = "simpledbus";
@@ -28058,7 +28279,6 @@
     sladeUnstable = "slade";
     slibGuile = "slib";
     slurp-fediverse = "slurp";
-    smarty3-i18n = "smarty-i18n";
     smc-chilanka = "chilanka";
     smlnj-legacy = "smlnj";
     snappy-topology = "snappy";
@@ -28124,6 +28344,7 @@
     stable-diffusion-cpp-cuda = "stable-diffusion-cpp";
     stable-diffusion-cpp-rocm = "stable-diffusion-cpp";
     stable-diffusion-cpp-vulkan = "stable-diffusion-cpp";
+    stac-validator = "stac-valid";
     stalwart-mail = "stalwart";
     stalwart-proxy = "proxy";
     stalwart-spam-filter = "spam-filter";
@@ -28263,6 +28484,7 @@
     texliveMinimal = "texlive";
     texliveSmall = "texlive";
     texliveTeTeX = "texlive";
+    thaw_2 = "thaw";
     thcrap-steam-proton-wrapper = "thcrap-proton";
     thunar-dropbox-plugin = "thunar-dropbox";
     thunar-unwrapped = "thunar";
@@ -28287,7 +28509,6 @@
     tk-8_6 = "tk";
     tk-9_0 = "tk";
     tk-9_1 = "tk";
-    tkmm = "Tkmm";
     tlaplus18 = "tlaplus";
     tlaplusToolbox = "tlaplus-toolbox";
     tldr-hs = "tldr";
@@ -28343,6 +28564,7 @@
     typescript_7 = "typescript";
     u-root-cmds = "u-root";
     u001-font = "u001";
+    uboot-pixel3a = "uboot-qcom_defconfig qcom-phone.config google-pixel.config";
     ubootA20OlinuxinoLime = "uboot-A20-OLinuXino-Lime_defconfig";
     ubootA20OlinuxinoLime2EMMC = "uboot-A20-OLinuXino-Lime2-eMMC_defconfig";
     ubootAmx335xEVM = "uboot-am335x_evm_defconfig";
@@ -28472,7 +28694,7 @@
     victoriatraces = "VictoriaTraces";
     vid-stab = "vid.stab";
     viewnior = "viewnior-gtk3";
-    vikunja-desktop = "vikunja-desktop-2.8.0";
+    vikunja-desktop = "vikunja-desktop-2.9.1";
     vimPluginsUpdater = "vim-plugins-updater";
     vimb-unwrapped = "vimb";
     vimpager-latest = "vimpager";
@@ -28559,7 +28781,6 @@
     wine-wayland = "wine";
     wirelesstools = "wireless-tools";
     wireshark = "wireshark-qt";
-    wiseunpacker = "WiseUnpacker";
     with-shell = "with";
     wlroots_0_19 = "wlroots";
     wlroots_0_20 = "wlroots";

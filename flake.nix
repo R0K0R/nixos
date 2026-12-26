@@ -10,7 +10,7 @@
     # cherry-picked onto nixos-unstable 3ec636362e18, rebuilt as individual
     # pr/* branches (see nixpkgs-contrib) for upstreaming, plus this one
     # combined branch actually used for building.
-    nixpkgs.url = "github:R0K0R/nixpkgs/combined-2026-11-23";
+    nixpkgs.url = "github:R0K0R/nixpkgs/combined-2026-12-27";
 
     # Intentionally NOT follows = "nixpkgs" — unaffected by
     # --override-input nixpkgs path:/home/r0k0r/nixpkgs-patch.
@@ -27,7 +27,8 @@
     # 530051b bumped the fork and left this at e7439b6, three days older; fixed
     # 2026-10-18 (fork 00a171f = upstream 7fd4004d + fork commits). Then
     # combined-2026-10-23 = upstream 3ec636362e18 + fork commits; now
-    # combined-2026-11-23 = upstream 2786a2a72088 + fork commits.
+    # combined-2026-12-27 = upstream cdaea047fcab + fork commits (gb4 only until
+    # victus-15's next world, which still runs combined-2026-11-23).
     nixpkgs-upstream.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     /*
