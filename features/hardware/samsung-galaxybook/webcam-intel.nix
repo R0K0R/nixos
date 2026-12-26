@@ -100,6 +100,10 @@ in
       wantedBy = [ "multi-user.target" ];
       after = [ "systemd-modules-load.service" ];
       startLimitIntervalSec = 0;
+      # Between a switch that changes the loopback and the next boot the device
+      # does not exist: skip, instead of failing every 2 s (16,426 times on
+      # 2026-12-26).
+      unitConfig.ConditionPathExists = device;
       environment.GST_PLUGIN_SYSTEM_PATH_1_0 = lib.makeSearchPath "lib/gstreamer-1.0" (
         map (lib.getOutput "out") (
           (with pkgs.gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good ]) ++ [ icamerasrc ]
