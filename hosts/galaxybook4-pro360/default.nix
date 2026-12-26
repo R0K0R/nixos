@@ -164,6 +164,7 @@
     discovery.enable = true;
     locale.enable = true;
     firefox.enable = true;
+    firefox.defaultHandler = true;
     fcitx.enable = true;
     openvpn = {
       enable = true;
