@@ -157,7 +157,17 @@
     # registry/hosts.nix + registry/users/ -- see lib/registry-users.nix.
     upower.enable = true;
     fonts.enable = true;
-    keyd.enable = true;
+    keyd = {
+      enable = true;
+      # Plain at the login screen and for benjamin, guest and handoff.
+      layout = "none";
+      # Until r0k0r's home carries it (my.keyd.settings), which then wins.
+      users.r0k0r.main = {
+        capslock = "overload(control, esc)";
+        esc = "capslock";
+        rightalt = "hangeul"; # fcitx switches on this key
+      };
+    };
     pipewire.enable = true;
     libinput.enable = true;
     swapfile.enable = true;

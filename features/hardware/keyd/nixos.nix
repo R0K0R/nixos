@@ -1,11 +1,14 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.my.keyd;
 
   # Per-layout keyd main-section remaps. keyd rewrites at the evdev/uinput layer, so whichever is
-  # chosen applies EVERYWHERE -- TTY, greetd, the compositor, Emacs -- not per-session.
+  # chosen applies EVERYWHERE -- TTY, greetd, the compositor, Emacs. WHO it applies to is decided per
+  # session: see layout.py.
   layouts = {
+    # An ordinary keyboard.
+    none = { };
     # HHKB-style: Caps = tap Escape / hold Control; physical Escape = Caps Lock; Right Alt = Hangul,
     # so apps never receive an Alt-modifier from RAlt -- fcitx5 binds IME switching to the Hangul key
     # instead (see the fcitx feature's home half). Verify names with `sudo keyd monitor`; list codes
@@ -23,6 +26,33 @@ let
       capslock = "hangeul";
     };
   };
+
+  homes = lib.mapAttrs (n: _: "${config.users.users.${n}.home}/.config/keyd/layout.json") config.my.users;
+
+  spec = pkgs.writeText "keyd-layout.json" (
+    builtins.toJSON {
+      default = {
+        main = layouts.${cfg.layout};
+      };
+      inherit homes;
+      inherit (cfg) users;
+      boards = lib.mapAttrs (name: k: {
+        inherit (k) ids;
+        # The board's own remaps only; the layout under them is per user.
+        main = cfg.perDevice.${lib.replaceStrings [ "_" ] [ ":" ] (lib.removePrefix "dev-" name)} or { };
+      }) config.services.keyd.keyboards;
+    }
+  );
+
+  layoutTool = pkgs.writeShellScript "keyd-layout" ''
+    export PATH=${lib.makeBinPath [ pkgs.coreutils pkgs.util-linux config.systemd.package ]}
+    exec ${pkgs.python3}/bin/python3 -I ${
+      pkgs.replaceVars ./layout.py {
+        inherit spec;
+        keyd = "${config.services.keyd.package or pkgs.keyd}/bin/keyd";
+      }
+    } "$@"
+  '';
 in
 {
   options.my.keyd = {
@@ -35,9 +65,20 @@ in
       type = lib.types.enum (lib.attrNames layouts);
       default = "hhkb";
       description = ''
-        Which keyd remap to apply:
+        The layout of the login screen and of every session whose user has none
+        of their own (my.keyd.settings in their home, or my.keyd.users):
+          "none"       - no remaps.
           "hhkb"       - Caps = tap Esc / hold Ctrl, Esc = Caps Lock, Right Alt = Hangul (HHKB feel).
           "capsHangul" - Caps emits Hangul (plain, instant remap), nothing else.
+      '';
+    };
+
+    users = lib.mkOption {
+      type = with lib.types; attrsOf (attrsOf (attrsOf (either str int)));
+      default = { };
+      description = ''
+        A user's layout for as long as their home provides none
+        (my.keyd.settings in the home, which wins).
       '';
     };
 
@@ -78,6 +119,33 @@ in
             settings.main = layouts.${cfg.layout} // remaps;
           })
           cfg.perDevice;
+    };
+
+    /*
+      One keyd serves the whole seat, so its config files are written at run
+      time: layout.py renders them for the session in front, from the ids above
+      and that user's layout. keyd itself reads them through /etc/keyd.
+    */
+    environment.etc = lib.mapAttrs' (
+      name: _: lib.nameValuePair "keyd/${name}.conf" { source = lib.mkForce "/run/keyd-layout/${name}.conf"; }
+    ) config.services.keyd.keyboards;
+
+    systemd.services.keyd.serviceConfig.ExecStartPre = [ "+${layoutTool} render" ];
+
+    systemd.services.keyd-layout = {
+      description = "Load the active user's keyd layout";
+      after = [ "keyd.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${layoutTool} apply";
+      };
+    };
+    # logind rewrites the seat file at every session change. Its content is
+    # private to logind, so it is only the trigger; layout.py asks loginctl.
+    systemd.paths.keyd-layout = {
+      description = "Watch for session changes and edited keyd layouts";
+      wantedBy = [ "multi-user.target" ];
+      pathConfig.PathChanged = [ "/run/systemd/seats/seat0" ] ++ lib.attrValues homes;
     };
   };
 }
