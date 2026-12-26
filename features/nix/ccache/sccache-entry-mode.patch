@@ -60,23 +60,20 @@
      }
 --- a/src/util.rs
 +++ b/src/util.rs
-@@ -953,7 +953,18 @@
-     match env::var("SCCACHE_NO_DAEMON") {
-         Ok(ref val) if val == "1" => {}
-         _ => {
--            Daemonize::new().start().context("failed to daemonize")?;
-+            // Keep the umask the server was started with. daemonix's
-+            // default is 0o027, which made every cache directory 0750 and
-+            // unwritable to the other users sharing it.
-+            let mask = unsafe {
-+                let mask = libc::umask(0o022);
-+                libc::umask(mask);
-+                mask
-+            };
-+            Daemonize::new()
-+                .umask(mask as u32)
-+                .start()
-+                .context("failed to daemonize")?;
-         }
-     }
+@@ -1,7 +1,15 @@
+ /// Retain the original process so callers can wait for daemon startup.
+ #[cfg(not(windows))]
+ pub fn daemonize_with_parent() -> daemonix::Outcome<()> {
+-    daemonix::Daemonize::new().execute()
++    // Keep the umask the server was started with. daemonix's default is
++    // 0o027, which made every cache directory 0750 and unwritable to the
++    // other users sharing it.
++    let mask = unsafe {
++        let mask = libc::umask(0o022);
++        libc::umask(mask);
++        mask
++    };
++    daemonix::Daemonize::new().umask(mask as u32).execute()
+ }
  
+ /// Run after the final fork, before creating worker threads or async runtimes.
