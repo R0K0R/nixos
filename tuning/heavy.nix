@@ -57,6 +57,10 @@ in
           # linker, not the package. Bisected 2026-09-09 against 0.3.1.
           "quickshell"
 
+          # links with its own linker script (internal/src/fips_integrity_check.ld,
+          # SECTIONS), which mold does not implement. Under gnutls since 3.8.14.
+          "leancrypto"
+
           # links with $(LD) itself rather than through the compiler driver
           "linux"
           "linuxPackages"
