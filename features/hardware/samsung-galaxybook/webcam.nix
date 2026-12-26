@@ -351,7 +351,10 @@ lib.mkIf config.my.samsung-galaxybook.enable {
     pkgs.v4l-utils
   ];
 
-  environment.sessionVariables = lib.mkIf relayed libcameraEnv;
+  # In both modes: inert without a libcamera program (`cam`), and store paths in
+  # session variables are part of the epoch, so dropping them for "intel" only
+  # made every home a mismatch (2026-12-26).
+  environment.sessionVariables = libcameraEnv;
 
   # Keyed off the primary account rather than a literal: `users.users.<n>.X`
   # DECLARES the user, so a literal name here creates a stray half-defined
