@@ -2,14 +2,20 @@
 
   keyd-layout render   write the config files (keyd's ExecStartPre)
   keyd-layout apply    the same, then `keyd reload` if anything changed
+  keyd-layout run      stdin is "<user>\\n<command>" from keyd: run it as that user
+
+keyd is root, and a layout may use command(). keyd has ONE place that runs
+commands; command-user.patch makes it send them here instead, with the layout's
+owner (command_user, written below into the same file as the layout, so the two
+cannot get out of step). So a layout needs no search for commands. What check()
+still refuses is text that would break out of its line or name another owner.
 
 A user's layout is ~/.config/keyd/layout.json ({section: {key: action}}, from the
-home's my.keyd.settings). It is UNTRUSTED: keyd runs as root and its command()
-action runs shell commands, so only known functions pass, and the file is read as
-the user, not as root (a symlink to /etc/shadow must not work).
+home's my.keyd.settings), read and test-parsed as the user, not as root.
 """
 import json
 import os
+import pwd
 import re
 import subprocess
 import sys
@@ -18,13 +24,7 @@ import time
 SPEC = json.load(open(os.environ.get("KEYD_LAYOUT_SPEC", "@spec@")))
 OUT = os.environ.get("KEYD_LAYOUT_OUT", "/run/keyd-layout")
 KEYD = "@keyd@"
-
-# keyd 2.6 src/config.c actions[], plus macro. Not command (nor cmd in macros).
-FUNCTIONS = {
-    "swap", "clear", "oneshot", "toggle", "clearm", "swapm", "togglem", "layerm", "oneshotm", "oneshotk", "layer",
-    "overload", "overloadt", "overloadt2", "overloadi", "timeout", "macro", "macro2", "setlayout", "repeat",
-    "scrollon", "scrolloff", "scrollt", "scroll", "overload2", "overload3", "toggle2", "swap2",
-}
+SYSTEMD_RUN = "@systemdRun@"
 
 
 def log(msg):
@@ -50,9 +50,8 @@ def check(layout):
             value = str(value)
             if not value or not value.isprintable():
                 raise ValueError(f"{section}.{key} is empty or has control characters")
-            for name in re.findall(r"([^\s(),]*)\s*\(", value):
-                if name not in FUNCTIONS:
-                    raise ValueError(f"{section}.{key}: {name}() is not allowed")
+            if key == "command_user":
+                raise ValueError("command_user is set by the system")
             out[section][key] = value
     return out
 
@@ -77,12 +76,14 @@ def home_layout(user):
     return json.loads(r.stdout)
 
 
-def files(layout):
-    """Config file name -> text: the layout, with each board's own remaps on top."""
+def files(layout, owner=""):
+    """Config file name -> text: the layout, its owner, each board's own remaps on top."""
     res = {}
     for name, board in SPEC["boards"].items():
         merged = {s: dict(k) for s, k in layout.items()}
         merged.setdefault("main", {}).update(board["main"])
+        if owner:
+            merged.setdefault("global", {})["command_user"] = owner
         text = "[ids]\n" + "".join(i + "\n" for i in board["ids"])
         for section, keys in merged.items():
             text += f"\n[{section}]\n" + "".join(f"{k} = {v}\n" for k, v in keys.items())
@@ -108,12 +109,14 @@ def write(res):
     return changed
 
 
-def accepted(res):
+def accepted(res, user):
     for name, text in res.items():
         probe = os.path.join(OUT, name + ".probe")
         with open(probe, "w") as f:
             f.write(text)
-        r = subprocess.run([KEYD, "check", probe], capture_output=True, text=True)
+        os.chmod(probe, 0o644)
+        # As the user: their text meets keyd's parser for the first time here.
+        r = subprocess.run(["runuser", "-u", user, "--", KEYD, "check", probe], capture_output=True, text=True)
         os.unlink(probe)
         if r.returncode != 0:
             log("keyd refuses it: " + (r.stdout + r.stderr).strip()[-300:])
@@ -133,15 +136,29 @@ def choose(user):
             layout, source = SPEC["users"].get(user), "system"
         if layout is None:
             return f"default ({user} has none)", default
-        res = files(check(layout))
-        if accepted(res):
+        res = files(check(layout), user)
+        if accepted(res, user):
             return f"{user} ({source})", res
     except ValueError as e:  # includes broken JSON
         log(f"{user}'s layout is ignored: {e}")
     return f"default ({user}'s is not usable)", default
 
 
+def run():
+    user, _, command = sys.stdin.buffer.read(1024).decode().partition("\n")
+    if user not in SPEC["homes"] or user != active_user() or not command:
+        log(f"command refused: {user!r} is not the active user")
+        return
+    # In the user's own service manager, so it has their session's environment.
+    env = "XDG_RUNTIME_DIR=/run/user/%d" % pwd.getpwnam(user).pw_uid
+    subprocess.run(
+        ["runuser", "-u", user, "--", "env", "-i", env, SYSTEMD_RUN, "--user", "--quiet", "--collect",
+         "--expand-environment=no", "--", "/bin/sh", "-c", command], check=True)
+
+
 def main():
+    if sys.argv[1:] == ["run"]:
+        return run()
     user = active_user()
     while True:
         what, res = choose(user)

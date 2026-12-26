@@ -49,7 +49,8 @@ let
     exec ${pkgs.python3}/bin/python3 -I ${
       pkgs.replaceVars ./layout.py {
         inherit spec;
-        keyd = "${config.services.keyd.package or pkgs.keyd}/bin/keyd";
+        keyd = lib.getExe config.services.keyd.package;
+        systemdRun = "${config.systemd.package}/bin/systemd-run";
       }
     } "$@"
   '';
@@ -101,6 +102,10 @@ in
   config = lib.mkIf cfg.enable {
     services.keyd = {
       enable = true;
+      # command() is handed to keyd-command below instead of run as root.
+      package = pkgs.keyd.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./command-user.patch ];
+      });
       keyboards =
         {
           # Everything EXCEPT the per-device boards below. keyd's `[ids]` takes `*` plus `-<id>`
@@ -131,6 +136,24 @@ in
     ) config.services.keyd.keyboards;
 
     systemd.services.keyd.serviceConfig.ExecStartPre = [ "+${layoutTool} render" ];
+
+    systemd.sockets.keyd-command = {
+      description = "Commands from keyd layouts";
+      wantedBy = [ "sockets.target" ];
+      socketConfig = {
+        ListenStream = "/run/keyd-command.sock";
+        SocketMode = "0600"; # keyd is root
+        Accept = true;
+      };
+    };
+    systemd.services."keyd-command@" = {
+      description = "Run a layout's command as its user";
+      serviceConfig = {
+        ExecStart = "${layoutTool} run";
+        StandardInput = "socket";
+        StandardOutput = "journal";
+      };
+    };
 
     systemd.services.keyd-layout = {
       description = "Load the active user's keyd layout";

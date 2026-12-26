@@ -24,9 +24,9 @@ in
     '';
     description = ''
       keyd sections and their keys, as in keyd(1), for this user's sessions.
-      Not `ids` (which keyboards is the system's business), and not command():
-      keyd runs as root, so a layout using it is ignored (journalctl -u
-      keyd-layout says why).
+      Not `ids`: which keyboards is the system's business. command() runs as
+      this user, in their session, not as root. A layout keyd does not accept
+      is ignored; journalctl -u keyd-layout says why.
     '';
   };
 
