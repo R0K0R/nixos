@@ -25694,8 +25694,8 @@
     "zzuf"
     "zzz"
   ];
-  nixpkgsNarHash = "sha256-1O5dwL9E15lT6yiMjkf+nNBlYCTHAUAJ1HD/VFUzI88=";
-  nixpkgsRev = "9da52d9f46cc2785c4d8581d3f54d9059cc90673";
+  nixpkgsNarHash = "sha256-p8XAHtW9tfR81AUnxh+iyJb0EcyBCKt3aqIaVKr1jcg=";
+  nixpkgsRev = "d77dbc9d5ea0fa7b0ef9b9c4d934ad82f6782b3f";
   pnames = {
     AMB-plugins = "amb-plugins";
     ArchiSteamFarm = "archisteamfarm";
