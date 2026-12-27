@@ -632,11 +632,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798388968,
-        "narHash": "sha256-p8XAHtW9tfR81AUnxh+iyJb0EcyBCKt3aqIaVKr1jcg=",
+        "lastModified": 1798395986,
+        "narHash": "sha256-vEvgUjzAqeBx2TaiWw1rMcSQ0xJXmkCP2zKcYsnwQj4=",
         "owner": "R0K0R",
         "repo": "nixpkgs",
-        "rev": "d77dbc9d5ea0fa7b0ef9b9c4d934ad82f6782b3f",
+        "rev": "61efdfcc0333a437b31c4b844ad8e5e98d2f17a2",
         "type": "github"
       },
       "original": {
@@ -763,8 +763,8 @@
     "tuning-cache-galaxybook4-pro360": {
       "flake": false,
       "locked": {
-        "lastModified": 1798388990,
-        "narHash": "sha256-VQGo0B7RV1IvejqZbJvbqUMALM2VEnravit62OJclMU=",
+        "lastModified": 1798396006,
+        "narHash": "sha256-vshwkuadfX1vW0eRXcEhbFsKugx1wLM67moqiKXrkXk=",
         "path": "/home/r0k0r/.local/state/tuning-cache/ia-gb4-new",
         "type": "path"
       },
