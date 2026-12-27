@@ -71,6 +71,12 @@ let
     pname = "ov02c10-26mhz-fix";
     version = "1.0-${kernel.modDirVersion}";
     src = "${fixes}/ov02c10-26mhz-fix";
+    # 7.4 hands .set_fmt the calling client's info as a second argument.
+    postPatch = lib.optionalString (lib.versionAtLeast kernel.version "7.4") ''
+      substituteInPlace ov02c10.c --replace-fail \
+        'static int ov02c10_set_format(struct v4l2_subdev *sd,' \
+        'static int ov02c10_set_format(struct v4l2_subdev *sd, const struct v4l2_subdev_client_info *ci,'
+    '';
     nativeBuildInputs = [ kernel.dev cc pkgs.gnumake ] ++ moduleTools
       ++ lib.optionals kernelUsesClang [ pkgs.llvmPackages.lld ];
     buildPhase = ''

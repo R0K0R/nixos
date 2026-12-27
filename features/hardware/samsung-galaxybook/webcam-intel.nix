@@ -48,6 +48,11 @@ let
   graph = samsungFile "graph_settings_${module}.xml" "63652b8f475e4f4f80bd202ba6f803723826b2ee4292a2472c15e45f336d96e7";
 
   drivers = kernelPackages.ipu6-drivers.overrideAttrs (old: {
+    # Its sensor drivers are not used here and do not build on 7.4 yet
+    # (v4l2_subdev_pad_ops.set_fmt took another argument).
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace Makefile --replace-fail 'obj-y += drivers/media/i2c/' ""
+    '';
     version = "unstable-2026-11-04";
     src = pkgs.fetchFromGitHub {
       owner = "intel";
