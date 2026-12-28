@@ -1,0 +1,91 @@
+From 86e09e200127b0581f32cdf93067c0bea8f9be86 Mon Sep 17 00:00:00 2001
+From: Sourav Nayak <nonameblank007@gmail.com>
+Date: Mon, 14 Dec 2026 20:50:50 +0530
+Subject: [PATCH] platform/x86: hp-wmi: handle active platform profile in
+ s2idle on Victus 15-fb0xxx (8A3D)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Victus 15-fb00xxx (8A3D) model when put in s2idle state, It dosn't
+handle restoration of pre-suspend active platform profile readback on
+resume.
+
+The EC offset: 0x95 reads back 0x00 (balanced) while platform_profile
+reports pre-suspended state, e.g., 0x01 (performance)
+
+This breaks platform_profile to unregister by -ENVAL via
+platform_profile_victus_s_get_ec() being called by thermal_profile() in
+state of 0x00 readback of EC offset 0x95 when GPU CTGP/PPAB values are
+mismatched for pre-suspended profile.
+
+Fix this by flag in thermal_profile_params, set true for affected board
+params (victus_s_ec_thermal_params) and in hp_wmi_resume_handler() call
+helper with !IS_ERR_OR_NULL(platform_profile_device) for safer check to
+not run on error or stale value by thermal_profile_setup() failing early
+and leaves active_platform_profile uninitialized and reactivate profile
+via platform_profile_victus_s_set_ec().
+
+Reported-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+Closes: https://lore.kernel.org/all/GVXPR03MB11525E27F42103778B0DA822CB7562@GVXPR03MB11525.eurprd03.prod.outlook.com/
+Tested-by: Radhey Kalra <radheykalra901@gmail.com>
+Tested-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
+Link: https://patch.msgid.link/20261214152050.31388-5-nonameblank007@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+---
+ drivers/platform/x86/hp/hp-wmi.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 23905cc5464b99..5246cfc6a860f0 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -121,6 +121,7 @@ struct thermal_profile_params {
+ 	u8 balanced;
+ 	u8 low_power;
+ 	u8 ec_tp_offset;
++	bool restore_on_resume;
+ };
+ 
+ static const struct thermal_profile_params victus_s_thermal_params = {
+@@ -135,6 +136,7 @@ static const struct thermal_profile_params victus_s_ec_thermal_params = {
+ 	.balanced	= HP_VICTUS_THERMAL_PROFILE_DEFAULT,
+ 	.low_power	= HP_VICTUS_THERMAL_PROFILE_QUIET,
+ 	.ec_tp_offset	= HP_OMEN_EC_THERMAL_PROFILE_OFFSET,
++	.restore_on_resume = true,
+ };
+ 
+ static const struct thermal_profile_params omen_v1_thermal_params = {
+@@ -229,6 +231,13 @@ static const struct thermal_profile_params *hp_wmi_thermal_profile(void)
+ 	return active_board_params->thermal_profile;
+ }
+ 
++static bool hp_wmi_thermal_profile_restore_on_resume(void)
++{
++	const struct thermal_profile_params *params = hp_wmi_thermal_profile();
++
++	return params && params->restore_on_resume;
++}
++
+ /* DMI board names of devices that should use the omen specific path for
+  * thermal profiles.
+  * This was obtained by taking a look in the windows omen command center
+@@ -2969,6 +2978,16 @@ static int hp_wmi_resume_handler(struct device *device)
+ 				  hp_wmi_get_sw_state(HPWMI_WWAN),
+ 				  hp_wmi_get_hw_state(HPWMI_WWAN));
+ 
++	if (!IS_ERR_OR_NULL(platform_profile_device) &&
++	    hp_wmi_thermal_profile_restore_on_resume()) {
++		int err;
++
++		guard(mutex)(&active_platform_profile_lock);
++		err = platform_profile_victus_s_set_ec(active_platform_profile);
++		if (err < 0)
++			dev_warn(device, "Failed to restore platform profile (%d)\n", err);
++	}
++
+ 	return 0;
+ }
+ 

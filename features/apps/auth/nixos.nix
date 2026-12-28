@@ -30,6 +30,7 @@
 let
   cfg = config.my.auth;
   user = "auth";
+  onlyCallers = import ./only-callers.nix { inherit lib; };
 
   # service name -> what it is, for the option docs and the wrapper's usage line
   knownServices = {
@@ -45,7 +46,7 @@ let
     destination = "/bin/auth-${name}";
     # -I: no PYTHON* variables, no user site-packages, no script-dir/cwd on sys.path. sudo's env_reset already
     # drops most of that; this does not depend on it.
-    text = "#!${pkgs.python3}/bin/python3 -I\n" + lib.replaceStrings
+    text = "#!${pkgs.python3}/bin/python3 -I\n" + onlyCallers [ config.my.internal.primaryUser ] + lib.replaceStrings
       [ "@credFile@" ]
       [ config.age.secrets."${name}-credentials".path ]
       (builtins.readFile (./services + "/${name}.py"));

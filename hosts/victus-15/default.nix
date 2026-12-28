@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ./hardware.nix
     ./fan-and-power.nix
+    ./hp-wmi
     ./filesystems.nix
     ./llm-completion.nix
   ];
@@ -23,6 +24,8 @@
 
   my = {
     emacs = {
+      # /run/agenix/authinfo, r0k0r's: the `mail` CLI in the home (and Gnus).
+      authinfoSecret = ../../age/authinfo.age;
       enable = true;
       # No display manager and no compositor: terminal-only build, daemon on
       # default.target, reached with `emacsclient -nw` over ssh.
@@ -143,6 +146,17 @@
     auth = {
       enable = true;
       services.notion.credentialsFile = ../../age/notion-credentials.age;
+      # `ksa` (ksain.kr, my.ksa.hs.kr) in r0k0r's home.
+      services.ksa.credentialsFile = ../../age/ksa-credentials.age;
+    };
+    # The copykiller and kaistlib MCP servers' logins, as on galaxybook: r0k0r may use them, not read them.
+    copykiller-login = {
+      enable = true;
+      credentialsSecret = ../../age/copykiller-credentials.age;
+    };
+    kaistlib-login = {
+      enable = true;
+      credentialsSecret = ../../age/kaistlib-credentials.age;
     };
 
     /*

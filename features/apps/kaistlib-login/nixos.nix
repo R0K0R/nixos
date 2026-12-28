@@ -3,6 +3,7 @@
 let
   cfg = config.my.kaistlib-login;
   user = "kaistlib-auth";
+  onlyCallers = import ../auth/only-callers.nix { inherit lib; };
 
   /*
     The login helper. It lives in the store, so it is immutable: the one
@@ -16,7 +17,7 @@ let
     executable = true;
     text = ''
       #!${pkgs.python3}/bin/python3 -I
-    '' + builtins.replaceStrings
+    '' + onlyCallers cfg.users + builtins.replaceStrings
       [ "@credentials@" "@cafile@" ]
       [ config.age.secrets.kaistlib-credentials.path "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" ]
       (builtins.readFile ./login.py);
