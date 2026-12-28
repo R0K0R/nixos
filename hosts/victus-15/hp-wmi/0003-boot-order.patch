@@ -1,0 +1,52 @@
+From 3f4a1704c62625fdfdce24ad69131086a3c3e3d1 Mon Sep 17 00:00:00 2001
+From: Sourav Nayak <nonameblank007@gmail.com>
+Date: Mon, 14 Dec 2026 20:50:49 +0530
+Subject: [PATCH] platform/x86: hp-wmi: fix boot initialization order for
+ Victus 15-fb0xxx (8A3D)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+On Victus 15-fb0xxx (8A3D) hp_wmi_hwmon_init() runs before
+thermal_profile_setup() while active_platform_profile is still 0 when
+PWM__MODE_AUTO runs on load, It writes 0x03 (PLATFORM_PROFILE_LOW_POWER)
+to 0x95 EC offset before thermal_profile_setup() read back causing to
+boot as low-power mode.
+
+Fix this regression by reordering thermal_profile_setup() to start
+before hp_wmi_hwmon_init().
+
+Reported-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+Closes: https://lore.kernel.org/all/GVXPR03MB11525569FC01F3EC3F6C4C885B7562@GVXPR03MB11525.eurprd03.prod.outlook.com/
+Tested-by: Alessandro Sangiuliano <alex22_7@hotmail.com>
+Tested-by: Radhey Kalra <radheykalra901@gmail.com>
+Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
+Link: https://patch.msgid.link/20261214152050.31388-4-nonameblank007@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+---
+ drivers/platform/x86/hp/hp-wmi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index ae4e9d06fb3f0d..23905cc5464b99 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -2898,6 +2898,8 @@ static int __init hp_wmi_bios_setup(struct platform_device *device)
+ 			hp_wmi_rfkill2_setup(device);
+ 	}
+ 
++	thermal_profile_setup(device);
++
+ 	err = hp_wmi_hwmon_init();
+ 
+ 	if (err < 0)
+@@ -2907,8 +2909,6 @@ static int __init hp_wmi_bios_setup(struct platform_device *device)
+ 	if (err)
+ 		return err;
+ 
+-	thermal_profile_setup(device);
+-
+ 	return 0;
+ }
+ 
