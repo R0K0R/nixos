@@ -17,6 +17,6 @@ for f in "$@"; do
   # same content? compared as hashes, inside pipes
   a=$(sudo "$age" -d -i "$id" "$f" | sha256sum); b=$(sudo "$age" -d -i "$id" "$new" | sha256sum)
   [ "$a" = "$b" ] || { echo "$f: the new file does not decrypt to the same content; left as it was" >&2; exit 1; }
-  chmod 644 "$new"; mv "$new" "$f"; trap - EXIT
+  chmod 644 "$new"; mv -f "$new" "$f"; trap - EXIT # -f: some files are root's, and mv would stop to ask
   echo "$f: ${#keys[@]} recipients"
 done
