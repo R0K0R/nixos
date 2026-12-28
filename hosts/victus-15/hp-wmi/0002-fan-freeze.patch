@@ -1,0 +1,114 @@
+From fcd004a14aeb9d548b599a53fa1be63733fc7827 Mon Sep 17 00:00:00 2001
+From: Sourav Nayak <nonameblank007@gmail.com>
+Date: Mon, 14 Dec 2026 20:50:48 +0530
+Subject: [PATCH] platform/x86: hp-wmi: fix fan freeze during load for Victus
+ 15-fb0xxx (8A3D)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+On Victus 15-fb0xxx (8A3D) model, Calling hp_wmi_fan_speed_max_reset()
+causes fans to freeze during loads at 0RPM in auto mode,
+
+So, fix this regression by a flag to struct hp_wmi_fan_profile_params
+and enable it for 8A3D in victus_s_ec_fan_profile_params.
+
+When fan_speed_auto_reapply() is called, It disables maximum fan speed
+via hp_wmi_fan_speed_max_set(0), and passes to active platform profile
+to reactive curves via platform_profile_victus_s_set_ec().
+
+Also, active_platform_profile_lock prevents concurrent profile chanage
+to be overwritten via hp_wmi_apply_fan_settings() with stale value.
+
+Test data:
+
+auto/max:
+hp-isa-0000
+Adapter: ISA adapter
+fan1: 5400 RPM
+fan2: 5200 RPM
+
+mannual[255]:
+hp-isa-0000
+Adapter: ISA adapter
+fan1: 5800 RPM
+fan2: 5800 RPM
+
+Signed-off-by: Sourav Nayak <nonameblank007@gmail.com>
+Link: https://patch.msgid.link/20261214152050.31388-3-nonameblank007@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+---
+ drivers/platform/x86/hp/hp-wmi.c | 31 +++++++++++++++++++++++++++++--
+ 1 file changed, 29 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 632726972a2768..ae4e9d06fb3f0d 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -160,6 +160,7 @@ static const struct thermal_profile_params omen_v1_no_ec_thermal_params = {
+ 
+ struct hp_wmi_fan_profile_params {
+ 	int (*get_fan_speed)(int fan);
++	bool fan_speed_auto_reapply;
+ 	bool fan_table;
+ };
+ 
+@@ -181,6 +182,12 @@ static const struct hp_wmi_fan_profile_params victus_s_fan_profile_params = {
+ 	.fan_table	= true,
+ };
+ 
++static const struct hp_wmi_fan_profile_params victus_s_ec_fan_profile_params = {
++	.get_fan_speed	= hp_wmi_get_fan_speed_victus_s,
++	.fan_speed_auto_reapply = true,
++	.fan_table	= true,
++};
++
+ static const struct hp_wmi_board_params victus_s_board_params = {
+ 	.thermal_profile	= &victus_s_thermal_params,
+ 	.fan_profile		= &victus_s_fan_profile_params,
+@@ -188,7 +195,7 @@ static const struct hp_wmi_board_params victus_s_board_params = {
+ 
+ static const struct hp_wmi_board_params victus_s_ec_board_params = {
+ 	.thermal_profile	= &victus_s_ec_thermal_params,
+-	.fan_profile		= &victus_s_fan_profile_params,
++	.fan_profile		= &victus_s_ec_fan_profile_params,
+ };
+ 
+ static const struct hp_wmi_board_params omen_v1_board_params = {
+@@ -2331,6 +2338,13 @@ static bool hp_wmi_fan_control_supported(void)
+ 	return params && params->get_fan_speed;
+ }
+ 
++static bool hp_wmi_fan_speed_auto_reapply(void)
++{
++	const struct hp_wmi_fan_profile_params *params = hp_wmi_fan_profile();
++
++	return params && params->fan_speed_auto_reapply;
++}
++
+ static bool hp_wmi_fan_table_supported(void)
+ {
+ 	const struct hp_wmi_fan_profile_params *params = hp_wmi_fan_profile();
+@@ -3005,7 +3019,20 @@ static int hp_wmi_apply_fan_settings(struct hp_wmi_hwmon_priv *priv)
+ 				 secs_to_jiffies(KEEP_ALIVE_DELAY_SECS));
+ 		return 0;
+ 	case PWM_MODE_AUTO:
+-		if (hp_wmi_fan_control_supported()) {
++		/*
++		 * Victus models like 8A3D, calling
++		 * hp_wmi_fan_speed_max_reset() freezes fans at 0 RPM
++		 * under load. Instead, disable max fans and re-apply
++		 * the active platform profile, so the EC firmware
++		 * thermal curves regain control.
++		 */
++		if (hp_wmi_fan_speed_auto_reapply()) {
++			ret = hp_wmi_fan_speed_max_set(0);
++			if (ret < 0)
++				return ret;
++			guard(mutex)(&active_platform_profile_lock);
++			ret = platform_profile_victus_s_set_ec(active_platform_profile);
++		} else if (hp_wmi_fan_control_supported()) {
+ 			ret = hp_wmi_get_fan_count_userdefine_trigger();
+ 			if (ret < 0)
+ 				return ret;

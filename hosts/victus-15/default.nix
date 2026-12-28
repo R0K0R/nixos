@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ./hardware.nix
     ./fan-and-power.nix
+    ./hp-wmi
     ./filesystems.nix
     ./llm-completion.nix
   ];
