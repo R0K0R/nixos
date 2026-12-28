@@ -62,7 +62,12 @@ let
       runHook postBuild
     '';
     installPhase = ''
-      install -Dm444 drivers/platform/x86/hp/hp-wmi.ko $out/lib/modules/${kernel.modDirVersion}/extra/hp-wmi.ko
+      d=$out/lib/modules/${kernel.modDirVersion}/extra
+      install -Dm644 -t $d drivers/platform/x86/hp/hp-wmi.ko
+      # hp-wmi.ko.cer, which the module tree collects from every module; the
+      # kernel's own modules_install makes it the same way.
+      ${lib.getExe pkgs.buildPackages.kmodigest} $d/hp-wmi.ko
+      [ -s $d/hp-wmi.ko.cer ]
     '';
     dontFixup = true;
 
