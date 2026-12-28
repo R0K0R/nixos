@@ -157,13 +157,24 @@
     # registry/hosts.nix + registry/users/ -- see lib/registry-users.nix.
     upower.enable = true;
     fonts.enable = true;
-    keyd.enable = true;
+    keyd = {
+      enable = true;
+      # Plain at the login screen and for benjamin, guest and handoff.
+      layout = "none";
+      # Until r0k0r's home carries it (my.keyd.settings), which then wins.
+      users.r0k0r.main = {
+        capslock = "overload(control, esc)";
+        esc = "capslock";
+        rightalt = "hangeul"; # fcitx switches on this key
+      };
+    };
     pipewire.enable = true;
     libinput.enable = true;
     swapfile.enable = true;
     discovery.enable = true;
     locale.enable = true;
     firefox.enable = true;
+    firefox.defaultHandler = true;
     fcitx.enable = true;
     openvpn = {
       enable = true;
@@ -351,6 +362,12 @@
       enable = builtins.pathExists ../../age/copykiller-credentials.age;
       credentialsSecret = ../../age/copykiller-credentials.age;
     };
+    # The same for the KAIST library (shared KSA account) and its MCP server --
+    # features/apps/kaistlib-login.
+    kaistlib-login = {
+      enable = builtins.pathExists ../../age/kaistlib-credentials.age;
+      credentialsSecret = ../../age/kaistlib-credentials.age;
+    };
 
     # X-Folding RGB Bluetooth keyboard: natural scroll on its trackpad without
     # inverting pinch-zoom (the firmware sends pinch as Ctrl + wheel).
@@ -374,7 +391,7 @@
       # victus-15 first: it builds and holds the worlds; yulee is shared and often loaded.
       # Take a host out of this list while it is parked: an unreachable
       # substituter costs a connect timeout per lookup.
-      substituters = [ "http://victus-15:5000" "http://yulee:5000" ];
+      substituters = [ "http://victus-15:5000" /* "http://yulee:5000" */ ];
       trustedPublicKeys = [
         "yulee-1:KgdwkCN5m+hewJTk+A05PjwI3BbnZAE9NW2n634N7vM="
         "victus-15-1:W5OP8VVbu7Q7z2o5grHJ5Zp+ynm536+QVv+b8fBQJlQ="
@@ -388,6 +405,7 @@
           # world build.
           maxJobs = 16;
           speedFactor = 10;
+          enable = false;
           # No gccarch-meteorlake -- see victus-15 below. Neither peer is an
           # Intel machine, and neither is asked to EXECUTE meteorlake code:
           # buildPlatform.canExecute hostPlatform is false here, so build-time
@@ -449,6 +467,7 @@
     # Samsung's speaker DSM on the audio DSP; needs dsm_mtl_lib.bin in the
     # store (features/hardware/samsung-galaxybook/maxim-dsm.nix).
     samsung-galaxybook.maximDsm.enable = true;
+    samsung-galaxybook.webcam = "intel";
 
     power.enable = true;
     flatpak.enable = true;
@@ -628,24 +647,27 @@
         # the fork itself supports). The cross fixups live in postPatch, which
         # this override leaves intact.
         #
-        # NOT `[ ]` any more: the egismoc driver aborts the whole fprintd
-        # process when a task state machine is still pending at open, which on
-        # this machine happened 5108 times between 2026-07-04 and 2026-09-07 --
-        # every crash taking fingerprint auth down for sudo, polkit and the
-        # lock screen at once. The patch turns that abort into a recoverable
-        # FP_DEVICE_ERROR_BUSY. Upstream-inherited, not fork-specific: the
-        # three functions involved are byte-identical in libfprint 1.94.100.
-        # Tracked as TenSeventy7/libfprint-egismoc-sdcp#13, which is open with
-        # no maintainer reply -- that fork's last push was 2025-07-29 and it
-        # has 9 unmerged PRs, so this is not arriving from upstream.
-        #
-        # And the SDCP identify retry: the first verify after fprintd starts often
-        # failed its SDCP MAC check (a reply to the previous daemon's request, by
-        # every sign) and dropped PAM to the password although the finger matched.
-        # The patch turns that into "scan again". See its header.
+        # NOT `[ ]`: two pull requests to that fork, which has merged nothing since
+        # 2025-07-29. They replaced our own two patches on 2026-12-28.
+        #  #23 (bobamend): a cancelled scan left its task pending, and the next open
+        #      aborted fprintd (5108 times here, 2026-07-04 to 2026-09-07); and an
+        #      outdated cached SDCP session made every verify fail although the finger
+        #      matched. It now reconnects and asks for another scan.
+        #  #20 (itAlex240): a new host key starting with a zero byte (1 in 256)
+        #      aborted fprintd as well. New keys are made at least once per boot.
+        # Not #17, which fixes the same: it makes new host keys on EVERY open, and
+        # an owner of this very sensor reports losing their prints with new keys.
         patches = [
-          ../../features/hardware/samsung-galaxybook/libfprint-egismoc-open-busy.patch
-          ../../features/hardware/samsung-galaxybook/libfprint-egismoc-sdcp-identify-retry.patch
+          (prev.fetchpatch {
+            name = "egismoc-sdcp-pr23.patch";
+            url = "https://github.com/TenSeventy7/libfprint-egismoc-sdcp/compare/4d128d4f6f0b46182572126e84df88a73ac27859...02080639d9f89bde2492cd68310e35bc3060fab8.diff";
+            hash = "sha256-8rbX6AAFm614gYMJMHzhxWjOe+c+ppxONwd0bmqs7+0=";
+          })
+          (prev.fetchpatch {
+            name = "egismoc-sdcp-pr20.patch";
+            url = "https://github.com/TenSeventy7/libfprint-egismoc-sdcp/compare/4d128d4f6f0b46182572126e84df88a73ac27859...16603ff6cfbd25b965510e69f0b124897ff8dc00.diff";
+            hash = "sha256-GVV3h2PTizh9Gzacjl8DEMMoi3gRxD+WnM8f3faVf7Q=";
+          })
         ];
       });
     })

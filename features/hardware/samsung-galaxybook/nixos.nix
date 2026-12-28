@@ -7,6 +7,7 @@
       fixes.nix     speakers (max98390-hda) + internal mic
       maxim-dsm.nix Samsung's speaker DSM on the audio DSP (off by default)
       webcam.nix    IPU6 + libcamera
+      webcam-intel.nix  IPU6's own image processor with Samsung's tuning
       hardware.nix  kernel params, i915 selection, ACPI table overrides
       acpi/         the compiled ACPI overrides those tables reference
 
@@ -23,6 +24,7 @@
     ./speaker-calibration.nix
     ./maxim-dsm.nix
     ./webcam.nix
+    ./webcam-intel.nix
     ./hardware.nix
   ];
 
@@ -87,6 +89,18 @@
     behind the Samsung mailbox (CSFI -> SAWS -> SystemMemory 0x6CF6F029), whose
     function numbers are not enumerated in ACPI at all.
   */
+  options.my.samsung-galaxybook.webcam = lib.mkOption {
+    type = lib.types.enum [ "libcamera" "intel" ];
+    default = "libcamera";
+    description = ''
+      What turns the webcam's raw sensor data into a picture. "libcamera":
+      open source, nearly untuned, relayed by a script. "intel": the IPU6
+      image processor through Intel's camera HAL with Samsung's tuning file,
+      as on Windows; needs an out-of-tree module, Intel's closed libraries and
+      Samsung's proprietary files in the store (webcam-intel.nix).
+    '';
+  };
+
   options.my.samsung-galaxybook.enable = lib.mkEnableOption ''
     Samsung Galaxy Book4 Pro 360 hardware support: speakers, internal mic,
     IPU6 webcam, and the ACPI/kernel-param workarounds this chassis needs

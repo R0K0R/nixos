@@ -68,7 +68,8 @@ in
         the one package.nix adds. Listed at mkDefault so a host that wants
         LibreOffice back on top can just override it.
       */
-      xdg.mime.defaultApplications = lib.mkDefault {
+      # Per type: mkDefault on the whole set loses it to any other definition.
+      xdg.mime.defaultApplications = lib.mapAttrs (_: lib.mkDefault) {
         "application/x-hwp" = "HOP.desktop";
         "application/vnd.haansoft-hwp" = "HOP.desktop";
         "application/vnd.hancom.hwpx" = "HOP.desktop";

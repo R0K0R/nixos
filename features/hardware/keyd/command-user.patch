@@ -1,0 +1,108 @@
+diff -ru a/src/config.c b/src/config.c
+--- a/src/config.c
++++ b/src/config.c
+@@ -838,6 +838,9 @@
+ 			config->macro_repeat_timeout = atoi(ent->val);
+ 		else if (!strcmp(ent->key, "layer_indicator"))
+ 			config->layer_indicator = atoi(ent->val);
++		else if (!strcmp(ent->key, "command_user"))
++			snprintf(config->command_user, sizeof config->command_user,
++				 "%s", ent->val);
+ 		else if (!strcmp(ent->key, "overload_tap_timeout"))
+ 			config->overload_tap_timeout = atoi(ent->val);
+ 		else
+diff -ru a/src/config.h b/src/config.h
+--- a/src/config.h
++++ b/src/config.h
+@@ -151,6 +151,7 @@
+ 	uint8_t layer_indicator;
+ 	uint8_t disable_modifier_guard;
+ 	char default_layout[MAX_LAYER_NAME_LEN];
++	char command_user[64]; /* who command() runs as; empty: nobody */
+ };
+ 
+ int config_parse(struct config *config, const char *path);
+diff -ru a/src/keyboard.c b/src/keyboard.c
+--- a/src/keyboard.c
++++ b/src/keyboard.c
+@@ -5,6 +5,13 @@
+  */
+ 
+ #include "keyd.h"
++#include <errno.h>
++#include <sys/socket.h>
++#include <sys/un.h>
++
++#ifndef COMMAND_SOCKET
++#define COMMAND_SOCKET "/run/keyd-command.sock"
++#endif
+ 
+ static long process_event(struct keyboard *kbd, uint8_t code, int pressed, long time);
+ 
+@@ -377,35 +384,34 @@
+ 		return 0;
+ }
+ 
+-static void execute_command(const char *cmd)
++/*
++ * Never run anything here: this process is root. Hand the command and the
++ * layout's owner to a separate service, which runs it as that user.
++ */
++static void execute_command(const char *user, const char *cmd)
+ {
+-	int fd;
++	struct sockaddr_un addr = { .sun_family = AF_UNIX };
++	char msg[512];
++	int fd, n;
+ 
+-	dbg("executing command: %s", cmd);
+-
+-	if (fork()) {
+-		wait(NULL);
++	if (!user[0]) {
++		keyd_log("command ignored: this layout has no command_user\n");
+ 		return;
+ 	}
+-	if (fork())
+-		exit(0);
+-
+-	fd = open("/dev/null", O_RDWR);
+-
+-	if (fd < 0) {
+-		perror("open");
+-		exit(-1);
+-	}
+ 
+-	close(0);
+-	close(1);
+-	close(2);
++	n = snprintf(msg, sizeof msg, "%s\n%s", user, cmd);
++	if (n < 0 || n >= (int)sizeof msg)
++		return;
+ 
+-	dup2(fd, 0);
+-	dup2(fd, 1);
+-	dup2(fd, 2);
++	fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
++	if (fd < 0)
++		return;
+ 
+-	execl("/bin/sh", "/bin/sh", "-c", cmd, NULL);
++	strcpy(addr.sun_path, COMMAND_SOCKET);
++	if (connect(fd, (struct sockaddr *)&addr, sizeof addr) < 0 ||
++	    send(fd, msg, n, MSG_NOSIGNAL) != n)
++		keyd_log("command not delivered: %s\n", strerror(errno));
++	close(fd);
+ }
+ 
+ static void clear_oneshot(struct keyboard *kbd)
+@@ -777,7 +783,8 @@
+ 		break;
+ 	case OP_COMMAND:
+ 		if (pressed) {
+-			execute_command(kbd->config.commands[d->args[0].idx].cmd);
++			execute_command(kbd->config.command_user,
++					kbd->config.commands[d->args[0].idx].cmd);
+ 			clear_oneshot(kbd);
+ 			update_mods(kbd, -1, 0);
+ 		}

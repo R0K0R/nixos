@@ -246,8 +246,24 @@ let
     table.insert(v4l2_monitor.rules, rule)
   '';
 
+  /*
+    The IPU6's 48 raw capture nodes. Disabling their NODES alone left 48
+    "ipu6" DEVICES that apps listing cameras still showed, and that never give
+    a picture (2026-12-26); the device rule is the one nixpkgs' hardware.ipu6
+    uses.
+  */
   wireplumberConfRule = ''
     monitor.v4l2.rules = [
+      {
+        matches = [
+          { device.product.name = "ipu6" }
+        ]
+        actions = {
+          update-props = {
+            device.disabled = true
+          }
+        }
+      }
       {
         matches = [
           { node.name = "~v4l2_input.pci-0000_00_05*" }
@@ -279,6 +295,14 @@ let
   wireplumberNoLibcameraLua = ''
     libcamera_monitor.enabled = false
   '';
+  /*
+    Which path develops the picture (my.samsung-galaxybook.webcam). "intel" is
+    webcam-intel.nix; it shares this file's kernel side (26 MHz sensor driver,
+    rotation, IVSC, loopback, hidden raw nodes). The libcamera overlay stays in
+    both: it is under pipewire, and dropping it would rebuild the desktop. So
+    does the disabled libcamera monitor, or PipeWire would take the sensor.
+  */
+  relayed = config.my.samsung-galaxybook.webcam == "libcamera";
   wireplumberUsesConf = lib.versionAtLeast (pkgs.wireplumber.version or "0.5") "0.5";
 in
 lib.mkIf config.my.samsung-galaxybook.enable {
@@ -338,12 +362,14 @@ lib.mkIf config.my.samsung-galaxybook.enable {
     kernelPackages.v4l2loopback
   ];
 
-  environment.systemPackages = [
-    cameraRelay
+  environment.systemPackages = lib.optional relayed cameraRelay ++ [
     pkgs.libcamera
     pkgs.v4l-utils
   ];
 
+  # In both modes: inert without a libcamera program (`cam`), and store paths in
+  # session variables are part of the epoch, so dropping them for "intel" only
+  # made every home a mismatch (2026-12-26).
   environment.sessionVariables = libcameraEnv;
 
   # Keyed off the primary account rather than a literal: `users.users.<n>.X`
@@ -369,6 +395,8 @@ lib.mkIf config.my.samsung-galaxybook.enable {
       softdep ov02c10 pre: mei-vsc mei-vsc-hw ivsc-ace ivsc-csi
     '';
 
+  }
+  // lib.optionalAttrs relayed {
     "modprobe.d/99-camera-relay-loopback.conf".text = ''
       # width/height/max_*: without a fixed format declared at module load,
       # the loopback device has no known capability until the on-demand relay
@@ -391,7 +419,7 @@ lib.mkIf config.my.samsung-galaxybook.enable {
     "wireplumber/main.lua.d/52-no-libcamera-monitor.lua".text = wireplumberNoLibcameraLua;
   };
 
-  systemd.user.services.camera-relay = {
+  systemd.user.services.camera-relay = lib.mkIf relayed {
     description = "Camera Relay (on-demand libcamera to v4l2loopback)";
     after = [ "pipewire.service" "wireplumber.service" ];
     wantedBy = [ "default.target" ];

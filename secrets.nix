@@ -142,9 +142,9 @@ in
   "age/authinfo.age".publicKeys = [ galaxybook ];
 
   # Logins for features/apps/auth: KEY=value lines, decrypted for the `auth` system user only, never r0k0r.
-  # galaxybook only: the planner that uses them runs there.
+  # victus-15 too since 2026-12-28, for the same CLIs there (as for copykiller and kaistlib below).
   # School sites (ksain.kr, my.ksa.hs.kr): KSAIN_ID/KSAIN_PW/MYKSA_ID/MYKSA_PW.
-  "age/ksa-credentials.age".publicKeys = [ galaxybook ];
+  "age/ksa-credentials.age".publicKeys = [ galaxybook victus15 ];
   # The DMS planner's Notion integration (NOTION_TOKEN), shared with the PLANNER page only.
   # victus-15 too: its planner (the phone's MCP server, features/apps/planner-server) reads and writes the plan in
   # Notion through the same `auth notion`.
@@ -191,7 +191,14 @@ in
     by the copykiller-auth system user -- features/apps/copykiller-login. The
     point is that r0k0r (and any agent running as r0k0r) cannot read it.
   */
-  "age/copykiller-credentials.age".publicKeys = [ galaxybook ];
+  "age/copykiller-credentials.age".publicKeys = [ galaxybook victus15 ];
+
+  /*
+    KAIST library login (KAISTLIB_ID= / KAISTLIB_PW= lines): the shared KSA account from the ksain notice, read
+    only by the kaistlib-auth system user -- features/apps/kaistlib-login. Same point as copykiller's: r0k0r
+    and any agent running as r0k0r cannot read it.
+  */
+  "age/kaistlib-credentials.age".publicKeys = [ galaxybook victus15 ];
 
   # OpenVPN profile, credentials inline -- features/openvpn/nixos.nix.
   "age/openvpn-profile.age".publicKeys = [ galaxybook ];

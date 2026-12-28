@@ -100,6 +100,25 @@ in
       powertop.enable = bias == "powersave";
     };
 
+    /*
+      ...except USB mice. --auto-tune gives every USB device autosuspend after
+      2 s; a mouse's receiver then sleeps at each pause and the first movement
+      is lost or late (YICHIP 3151:3020 on galaxybook, asleep 87 % of the time,
+      2026-12-26). Only at boot: a mouse plugged in later keeps the kernel's
+      default, which is no autosuspend for HID.
+    */
+    systemd.services.powertop = lib.mkIf (bias == "powersave") {
+      serviceConfig.ExecStartPost = pkgs.writeShellScript "usb-mice-stay-awake" ''
+        for i in /sys/bus/usb/devices/*:*; do
+          # HID class, mouse protocol
+          [ "$(cat "$i/bInterfaceClass" 2>/dev/null)$(cat "$i/bInterfaceProtocol" 2>/dev/null)" = 0302 ] || continue
+          d=''${i%:*}
+          echo on > "$d/power/control" && echo "$(cat "$d/product" 2>/dev/null || echo "$d"): stays awake"
+        done
+        exit 0
+      '';
+    };
+
     # Pin power-profiles-daemon to the chosen profile at boot (it does not persist across reboots).
     # Guarded on PPD being enabled so this module stays usable on a host without it.
     systemd.services.my-power-profile = lib.mkIf (cfg.profile != null && config.services.power-profiles-daemon.enable) {
