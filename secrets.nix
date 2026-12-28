@@ -139,7 +139,7 @@ in
   # Gnus/auth-source credentials (netrc format: imap.gmail.com and
   # smtp.gmail.com lines for both accounts). Consumed by Emacs running as
   # r0k0r, so the secret needs owner = "r0k0r" where it is declared.
-  "age/authinfo.age".publicKeys = [ galaxybook ];
+  "age/authinfo.age".publicKeys = [ galaxybook victus15 ]; # victus-15: the `mail` CLI
 
   # Logins for features/apps/auth: KEY=value lines, decrypted for the `auth` system user only, never r0k0r.
   # victus-15 too since 2026-12-28, for the same CLIs there (as for copykiller and kaistlib below).
