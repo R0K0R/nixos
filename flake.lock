@@ -763,8 +763,8 @@
     "tuning-cache-galaxybook4-pro360": {
       "flake": false,
       "locked": {
-        "lastModified": 1795761396,
-        "narHash": "sha256-iIf5/YhJu0yYJXku0xLzxRYPsKYqIZKmmezebMa8OxU=",
+        "lastModified": 1798528108,
+        "narHash": "sha256-MdtOTdXqMa3W4K5J/rzXoOTsPHE66DRRVfdOWp90XP0=",
         "path": "/var/lib/tuning-cache/galaxybook4-pro360",
         "type": "path"
       },
