@@ -91,8 +91,15 @@ def files(layout, owner=""):
     return res
 
 
+def make_out():
+    os.makedirs(OUT, exist_ok=True)
+    # Not makedirs' mode: keyd.service has UMask=0077, and accepted() reads the
+    # probe in here as the user.
+    os.chmod(OUT, 0o755)
+
+
 def write(res):
-    os.makedirs(OUT, mode=0o755, exist_ok=True)
+    make_out()
     changed = False
     for name, text in res.items():
         path = os.path.join(OUT, name)
@@ -125,7 +132,7 @@ def accepted(res, user):
 
 
 def choose(user):
-    os.makedirs(OUT, mode=0o755, exist_ok=True)
+    make_out()
     default = files(check(SPEC["default"]))
     if user is None:
         return "default (no user session)", default
