@@ -38,6 +38,24 @@ let
     pname = "ipu-bridge-fix";
     version = "1.4-${kernel.modDirVersion}";
     src = "${fixes}/webcam-fix-book5/ipu-bridge-fix";
+    # The fix is a whole ipu-bridge.c from 7.3. The in-tree modules of 7.4 want
+    # more from it (ipu_bridge_get_ipu6, for ivsc-csi): there, take the kernel's
+    # own file and add only this laptop to its list of upside-down sensors.
+    postPatch = lib.optionalString (lib.versionAtLeast kernel.version "7.4") ''
+      tar -xOf ${kernel.src} --wildcards '*/drivers/media/pci/intel/ipu-bridge.c' > ipu-bridge.c
+      if ! grep -q '"960QGK"' ipu-bridge.c; then
+        substituteInPlace ipu-bridge.c --replace-fail \
+          'static const struct dmi_system_id upside_down_sensor_dmi_ids[] = {' \
+          'static const struct dmi_system_id upside_down_sensor_dmi_ids[] = {
+      	{
+      		.matches = {
+      			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO., LTD."),
+      			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "960QGK"),
+      		},
+      		.driver_data = "OVTI02C1",
+      	},'
+      fi
+    '';
     nativeBuildInputs = [ kernel.dev cc pkgs.gnumake ] ++ moduleTools
       ++ lib.optionals kernelUsesClang [ pkgs.llvmPackages.lld ];
     buildPhase = ''
