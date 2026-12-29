@@ -45,6 +45,15 @@ in
       # firefox.desktop does not claim PDFs, though it opens them.
       addedAssociations."application/pdf" = "firefox.desktop";
     };
+    # The same file in the system profile. Apps in an FHS sandbox (Zoom) have an
+    # /etc of their own without it and opened links in Chrome; they do search
+    # /run/current-system/sw/etc/xdg, which is on XDG_CONFIG_DIRS.
+    environment.systemPackages = lib.mkIf cfg.defaultHandler [
+      (pkgs.runCommandLocal "mimeapps-in-profile" { } ''
+        mkdir -p $out/etc/xdg
+        ln -s ${config.environment.etc."xdg/mimeapps.list".source} $out/etc/xdg/mimeapps.list
+      '')
+    ];
     my.state.user.state.directories = [
       ".mozilla/firefox" # profiles: bookmarks, logins, extensions, history
     ];
