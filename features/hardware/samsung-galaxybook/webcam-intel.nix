@@ -52,6 +52,53 @@ let
     # (v4l2_subdev_pad_ops.set_fmt took another argument).
     postPatch = (old.postPatch or "") + ''
       substituteInPlace Makefile --replace-fail 'obj-y += drivers/media/i2c/' ""
+    ''
+    # psys talks to the in-tree intel-ipu6 through that driver's private structs.
+    # The patch above carries copies of its headers, from 6.10; 7.4 merged IPU7
+    # into it and changed them (ipu6_device, ipu6_mmu, ipu6_auxdrv_data), so psys
+    # read bus_ready_to_probe from the wrong place and deferred its probe for
+    # ever. Use the kernel's own. hw_ver became a bit mask there: translate it to
+    # the numbers psys still compares with.
+    + lib.optionalString (lib.versionAtLeast kernelPackages.kernel.version "7.4") ''
+      d=drivers/media/pci/intel/ipu6
+      rm -f $d/ipu6.h $d/ipu6-*.h
+      tar -xf ${kernelPackages.kernel.src} --strip-components=1 --wildcards \
+        '*/drivers/media/pci/intel/ipu6/*.h'
+      cat >> $d/ipu6.h <<'EOF_H'
+
+      #ifndef IPU6_PSYS_HW_VER
+      #define IPU6_PSYS_HW_VER
+      enum ipu6_version {
+      	IPU6_VER_INVALID = 0,
+      	IPU6_VER_6 = 1,
+      	IPU6_VER_6SE = 3,
+      	IPU6_VER_6EP = 5,
+      	IPU6_VER_6EP_MTL = 6,
+      };
+
+      static inline u8 ipu6_psys_hw_ver(const struct ipu6_device *isp)
+      {
+      	switch (isp->hw_ver) {
+      	case IPU_VERSION_6:
+      		return IPU6_VER_6;
+      	case IPU_VERSION_6SE:
+      		return IPU6_VER_6SE;
+      	case IPU_VERSION_6EP:
+      		return IPU6_VER_6EP;
+      	case IPU_VERSION_6EP_MTL:
+      		return IPU6_VER_6EP_MTL;
+      	default:
+      		return IPU6_VER_INVALID;
+      	}
+      }
+      #endif
+      EOF_H
+      substituteInPlace $d/psys/ipu-psys.c \
+        --replace-fail 'ipu_ver = adev->isp->hw_ver;' 'ipu_ver = ipu6_psys_hw_ver(adev->isp);'
+      # The MMU tables left the public struct; this is what mmu_hw[0].offset was.
+      substituteInPlace $d/psys/ipu6-psys.c \
+        --replace-fail 'psys->pdata->ipdata->hw_variant.mmu_hw[0].offset +' 'IPU6_PSYS_IOMMU0_OFFSET +'
+      ! grep -rn 'hw_ver' $d/psys/*.c | grep -v ipu6_psys_hw_ver
     '';
     version = "unstable-2026-11-04";
     src = pkgs.fetchFromGitHub {
